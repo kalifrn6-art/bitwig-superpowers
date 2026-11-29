@@ -1,0 +1,59 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-arranger-nudge",
+    "name": "Arranger: Nudge Overlap Recovery (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Preserves and restores overlapped audio and note clips uncovered when nudging clips on the Arranger timeline."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.nudge.NudgeHooks"
+  },
+  "targets": {
+    "QGx.vhT": {
+      "kind": "method",
+      "owner": "QGx",
+      "name": "vhT",
+      "descriptor": "(Ljava/util/Collection;DLV2I;)V"
+    },
+    "com.bitwig.flt.document.core.master.Juf.vhT": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/Juf",
+      "name": "vhT",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/WN2;Ljava/util/List;DLV2I;)V"
+    },
+    "psg.k31": {
+      "kind": "method",
+      "owner": "psg",
+      "name": "k31",
+      "descriptor": "(Ljava/util/List;)Ljava/util/List;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "recover-nudge-overlap",
+      "target": "QGx.vhT",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "com.bitwig.flt.document.core.master.Juf.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "move",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/WN2;Ljava/util/List;DLV2I;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "psg.k31"
+  ]
+}

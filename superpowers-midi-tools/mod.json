@@ -1,0 +1,189 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-midi-tools",
+    "name": "Piano Roll: MIDI Tools & Chord Readout (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Ableton-style generative and transform MIDI Tools (Strum, Humanize, Arpeggiate, Glissando, Ornament, Rhythm, Recombine) and live Chord Name readout to the Note Inspector. Disable standalone midi-tools / show-chord-name if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.miditools.SelectionHooks"
+  },
+  "targets": {
+    "Sk.iEE": {
+      "kind": "method",
+      "owner": "Yva",
+      "name": "wZs",
+      "descriptor": "()V"
+    },
+    "Lwz.beI": {
+      "kind": "method",
+      "owner": "vA2",
+      "name": "cfM",
+      "descriptor": "(LTrQ;)V"
+    },
+    "Tjg.beI": {
+      "kind": "method",
+      "owner": "huo",
+      "name": "cfM",
+      "descriptor": "(LTrQ;LvNj;)V"
+    },
+    "Tjg.Gef": {
+      "kind": "method",
+      "owner": "huo",
+      "name": "MRY",
+      "descriptor": "(LTrQ;LvNj;)V"
+    },
+    "Lwz.Gef": {
+      "kind": "method",
+      "owner": "vA2",
+      "name": "MRY",
+      "descriptor": "(LTrQ;)V"
+    },
+    "Sk.beI": {
+      "kind": "method",
+      "owner": "Yva",
+      "name": "cfM",
+      "descriptor": "(LvA2;)V"
+    },
+    "Lwz.dYz": {
+      "kind": "method",
+      "owner": "vA2",
+      "name": "Dah",
+      "descriptor": "()V"
+    },
+    "dtt.init": {
+      "kind": "method",
+      "owner": "drX",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.init": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "bupp.note-inspector.rows": {
+      "kind": "method",
+      "owner": "aLn",
+      "name": "Scv",
+      "descriptor": "()Ldve;"
+    },
+    "bupp.note-inspector.add-key": {
+      "kind": "method",
+      "owner": "aLn",
+      "name": "cfM",
+      "descriptor": "(LdWb;Ldve;)Ldve;"
+    },
+    "bupp.note-inspector.add-row": {
+      "kind": "method",
+      "owner": "aLZ",
+      "name": "cfM",
+      "descriptor": "(LdWb;Ldve;)Ldve;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "selection-add-inspector",
+      "target": "Sk.iEE",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Lwz.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "addInspector",
+        "descriptor": "(LvA2;LTrQ;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "selection-add-model",
+      "target": "Tjg.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Lwz.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "addModel",
+        "descriptor": "(LvA2;LTrQ;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "selection-remove",
+      "target": "Tjg.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Lwz.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "remove",
+        "descriptor": "(LvA2;LTrQ;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "selection-clear",
+      "target": "Sk.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Lwz.dYz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "clear",
+        "descriptor": "(LvA2;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "bupp-note-inspector-chord-row",
+      "target": "bupp.note-inspector.rows",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bupp.note-inspector.add-key",
+        "occurrence": 4
+      },
+      "bridge": {
+        "method": "sp$keyRow",
+        "descriptor": "(LaLn;LdWb;Ldve;)Ldve;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "bupp.note-inspector.add-row",
+    "dtt.init",
+    "dwF.init"
+  ],
+  "registrations": [
+    {
+      "id": "inspector",
+      "consumer": "inspector-composition-framework",
+      "descriptor": "inspector.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "inspector-composition-framework",
+      "min_version": "0.3.0-dev.2"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-piano-roll-keys",
+    "name": "Piano Roll: Grid Split, Duplicate & Nudge Keys (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Cmd/Ctrl+E split notes at grid, full-length duplicate, and grid-subdivision note nudge/resize shortcuts in the Piano Roll. Disable standalone split-notes-at-grid / sub-division-based-operations if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.pianorollkeys.PianoRollKeyHooks"
+  },
+  "targets": {
+    "bjs.beI": {
+      "kind": "method",
+      "owner": "bie",
+      "name": "cfM",
+      "descriptor": "(Ldve;LdUv;LdUv;LdUw;Ljava/util/Collection;)V"
+    },
+    "hmr.CGR": {
+      "kind": "method",
+      "owner": "HOH",
+      "name": "uYs",
+      "descriptor": "()V"
+    },
+    "hWL.sCA": {
+      "kind": "method",
+      "owner": "PUS",
+      "name": "Hnt",
+      "descriptor": "(Ljava/util/Collection;DDLBz;)V"
+    },
+    "IUs.BBg": {
+      "kind": "method",
+      "owner": "DYF",
+      "name": "IwV",
+      "descriptor": "(Ljava/util/List;)Ljava/util/List;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "piano-roll-note-split",
+      "target": "bjs.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "noteSplit",
+        "descriptor": "(Lbie;Ljava/util/Collection;)V",
+        "args": [
+          "this",
+          "arg5"
+        ]
+      }
+    },
+    {
+      "id": "piano-roll-note-edits",
+      "target": "bjs.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "noteEdits",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "piano-roll-split-time",
+      "target": "hmr.CGR",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "hWL.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "splitTime",
+        "descriptor": "(LPUS;Ljava/util/Collection;DDLBz;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "IUs.BBg"
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-continuous-take",
+    "name": "Arranger: Continuous Audio Takes (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Extends audio clips continuously across loop passes into take lanes while recording, with take-lane extent display."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.continuoustake.TakeHooks"
+  },
+  "targets": {
+    "PBe.beI": {
+      "kind": "method",
+      "owner": "OyH",
+      "name": "cfM",
+      "descriptor": "(LzZi;D)V"
+    },
+    "PBe.wLf": {
+      "kind": "method",
+      "owner": "OyH",
+      "name": "hbP",
+      "descriptor": "(D)V"
+    },
+    "PBe.beI-2": {
+      "kind": "method",
+      "owner": "OyH",
+      "name": "cfM",
+      "descriptor": "(IDDDZ)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.sxg.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/IWT",
+      "name": "cfM",
+      "descriptor": "(LdH;LdvL;LkPd;LiMN;DDLyXG;ZZLpCi;ZD)V"
+    },
+    "Csh.dvk": {
+      "kind": "method",
+      "owner": "iMN",
+      "name": "Grk",
+      "descriptor": "()D"
+    },
+    "poA.beI": {
+      "kind": "method",
+      "owner": "ocL",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/g2L;Lcom/bitwig/flt/document/core/master/SbG;)V"
+    },
+    "Epk.zzi": {
+      "kind": "method",
+      "owner": "gIs",
+      "name": "z3I",
+      "descriptor": "()Ljava/util/stream/Stream;"
+    },
+    "PBe.XUO": {
+      "kind": "field",
+      "owner": "OyH",
+      "name": "dnz",
+      "descriptor": "Ljava/util/List;"
+    },
+    "PBe.af": {
+      "kind": "field",
+      "owner": "OyH",
+      "name": "vpw",
+      "descriptor": "Ljava/util/Map;"
+    },
+    "PBe.fmw": {
+      "kind": "field",
+      "owner": "OyH",
+      "name": "OzW",
+      "descriptor": "Z"
+    },
+    "PBe.nhI": {
+      "kind": "field",
+      "owner": "OyH",
+      "name": "Z1C",
+      "descriptor": "LOI2;"
+    },
+    "PBe.beI-3": {
+      "kind": "method",
+      "owner": "OyH",
+      "name": "cfM",
+      "descriptor": "(LpBi;)Z"
+    },
+    "PBe.dvk": {
+      "kind": "method",
+      "owner": "OyH",
+      "name": "Grk",
+      "descriptor": "(D)V"
+    },
+    "eHx.CKj": {
+      "kind": "method",
+      "owner": "ooB",
+      "name": "H2K",
+      "descriptor": "()LBz;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "continuous-take-record",
+      "target": "PBe.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "PBe.wLf",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "record",
+        "descriptor": "(LOyH;D)V",
+        "args": []
+      }
+    },
+    {
+      "id": "continuous-take-record-pass",
+      "target": "PBe.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "PBe.wLf",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "recordPass",
+        "descriptor": "(LOyH;D)V",
+        "args": []
+      }
+    },
+    {
+      "id": "take-extent-context",
+      "target": "com.bitwig.flt.widget.core.timeline.sxg.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "lane",
+        "descriptor": "(LdvL;LiMN;)V",
+        "args": [
+          "arg1",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "take-extent-start",
+      "target": "com.bitwig.flt.widget.core.timeline.sxg.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "Csh.dvk",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "start",
+        "descriptor": "(LiMN;)D",
+        "args": []
+      }
+    },
+    {
+      "id": "take-extent-end",
+      "target": "com.bitwig.flt.widget.core.timeline.sxg.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "owner": "java/lang/Math",
+        "name": "min",
+        "descriptor": "(DD)D",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "end",
+        "descriptor": "(DD)D",
+        "args": []
+      }
+    },
+    {
+      "id": "take-container-guard",
+      "target": "poA.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Epk.zzi",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "regions",
+        "descriptor": "(LgIs;)Ljava/util/stream/Stream;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "PBe.XUO",
+    "PBe.af",
+    "PBe.beI-3",
+    "PBe.dvk",
+    "PBe.fmw",
+    "PBe.nhI",
+    "PBe.wLf",
+    "eHx.CKj"
+  ]
+}

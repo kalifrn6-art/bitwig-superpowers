@@ -1,0 +1,92 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-plugin-load-timeout",
+    "name": "Interface: Plug-in Load Timeout Watchdog (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Detects stuck plug-in hosts and late audio-engine replies (90 s timeout watchdog) and logs engine stalls for troubleshooting."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.plugintimeout.TimeoutHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.document.core.master.device.MAR.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/YXt",
+      "name": "<init>",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/g2L;Lcom/bitwig/flt/document/core/master/device/qxu;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.R1c.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/HSu",
+      "name": "cfM",
+      "descriptor": "(LLbl;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.MAR.sCA": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/YXt",
+      "name": "Hnt",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/device/HSu;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.MAR.sCA-2": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/document/core/master/device/YXt",
+      "name": "Hnt",
+      "descriptor": "Ljava/util/List;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "plugin-queue-register",
+      "target": "com.bitwig.flt.document.core.master.device.MAR.init",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "register",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/YXt;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "plugin-late-reply",
+      "target": "com.bitwig.flt.document.core.master.device.R1c.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.document.core.master.device.MAR.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "reply",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/YXt;Lcom/bitwig/flt/document/core/master/device/HSu;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "com.bitwig.flt.document.core.master.device.MAR.sCA",
+    "com.bitwig.flt.document.core.master.device.MAR.sCA-2"
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ]
+}

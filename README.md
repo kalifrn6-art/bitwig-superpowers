@@ -14,75 +14,70 @@ Website and feature tour: [kalifrn.com/superpowers](https://kalifrn.com/superpow
 
 ## Downloads
 
-Superpowers is now distributed **only as Patchbay mods**: no more installers, and
+Superpowers is distributed **only as Patchbay mods**: no installers, and
 Bitwig Studio itself stays unmodified. Install Patchbay
-0.36.0-dev.16, point it at your Bitwig installation and add the mods. Readable project
+(`0.36.0-dev.16` or `0.36.0-dev.17+`) or **Patchbay Launcher**, point it at your
+unmodified Bitwig installation, and add the mods. Readable project
 implementation source is not distributed. Compiled code can still be reverse-engineered.
 
 Download only from the [Releases](https://github.com/kalifrn6-art/bitwig-superpowers/releases)
-page. Do not use GitHub's automatically generated "Source code" archives; they
-contain only this public download-page README.
+page (or through Patchbay Launcher). Do not use GitHub's automatically generated
+"Source code" archives; they contain only this README and mod manifests.
 
-### Superpowers for Patchbay 6.0.1-dev.1 (Bitwig 6.1.7 to 6.1.10)
+### Recommended: Patchbay Launcher (one universal catalog, all OSes)
+
+Every Superpowers mod is now shipped as a **single universal ZIP** (`<mod-id>-6.0.2-dev.1.zip`)
+that works on **macOS, Windows, and Linux** — no platform filename filter needed:
+
+1. Open **Patchbay Launcher → Sources → Add source** (group: **Mods**) and enter:
+   `kalifrn6-art/bitwig-superpowers` (leave the file filter blank).
+2. In the **Mods** tab, install any Superpowers mods you want. Patchbay Launcher
+   automatically pulls the 3 required Patchbay frameworks (**Actions and Menus**,
+   **Inspector**, **Settings**) from `shaboogen-dev/Mods`.
+3. **Avoid duplicate hooks:** some older standalone versions of kalifrn mods also live
+   in `shaboogen-dev/Mods` (for example `capture-midi`, `midi-tools`, `ramp-velocity`,
+   `audio-clip-*`, `device-collapse-keys`, `stem-export-bus-fx`, `track-collapse-keys`,
+   `shift-select-across-groups`, `split-notes-at-grid`, `drag-selection-follows-content`).
+   Keep only one of each pair enabled so Patchbay does not report a hook overlap.
+4. On Bitwig **6.1.8–6.1.10**, import the map pack for your OS and Bitwig version from
+   the [6.0.2-dev.1 release](https://github.com/kalifrn6-art/bitwig-superpowers/releases/tag/superpowers-patchbay-6.0.2-dev.1)
+   (not needed on 6.1.7).
+
+### Manual all-in-one bundles: Superpowers for Patchbay 6.0.2-dev.1 (Bitwig 6.1.7 to 6.1.10)
 
 | Platform | Bitwig | Bundle | Status |
 |---|---|---|---|
-| macOS (Apple Silicon) | **6.1.7** | [macOS ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.1-dev.1/Superpowers-Patchbay-6.0.1-dev.1-macos.zip) | Tested by the author |
-| macOS (Apple Silicon) | **6.1.8, 6.1.9, 6.1.10** | [macOS ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.1-dev.1/Superpowers-Patchbay-6.0.1-dev.1-macos.zip) (map packs included) | Tested by the author on 6.1.10; offline checks on 6.1.9 and 6.1.10 |
-| Windows x64 | **6.1.7, 6.1.9, 6.1.10** | [Windows ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.1-dev.1/Superpowers-Patchbay-6.0.1-dev.1-windows.zip) (map packs included) | **Experimental:** offline checks only |
-| Linux x64 | **6.1.7, 6.1.9, 6.1.10** | [Linux ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.1-dev.1/Superpowers-Patchbay-6.0.1-dev.1-linux.zip) (map packs included) | **Experimental:** offline checks only |
+| macOS (Apple Silicon) | **6.1.7** | [macOS ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.2-dev.1/Superpowers-Patchbay-6.0.2-dev.1-macos.zip) | Tested by the author |
+| macOS (Apple Silicon) | **6.1.8, 6.1.9, 6.1.10** | [macOS ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.2-dev.1/Superpowers-Patchbay-6.0.2-dev.1-macos.zip) (map packs included) | Tested by the author on 6.1.10; offline checks on 6.1.9 and 6.1.10 |
+| Windows x64 | **6.1.7, 6.1.9, 6.1.10** | [Windows ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.2-dev.1/Superpowers-Patchbay-6.0.2-dev.1-windows.zip) (map packs included) | **Experimental:** offline checks only |
+| Linux x64 | **6.1.7, 6.1.9, 6.1.10** | [Linux ZIP](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.2-dev.1/Superpowers-Patchbay-6.0.2-dev.1-linux.zip) (map packs included) | **Experimental:** offline checks only |
 
-Each platform ZIP includes everything in one download: the mods in `mods/` and the map packs in `maps/`
+Each platform ZIP includes everything in one download: the 22 universal Superpowers mods
+and 3 required frameworks in `mods/`, plus the map packs for that OS in `maps/`
 (macOS: 6.1.8, 6.1.9 and 6.1.10; Windows and Linux: 6.1.9 and 6.1.10).
 
-**Install**
+**Manual install**
 
 1. Download the ZIP for your OS and extract it. Leave the 25 ZIPs inside `mods/` compressed.
 2. On Bitwig 6.1.8–6.1.10 (macOS) or 6.1.9 / 6.1.10 (Windows and Linux): in Patchbay, use **Import Map…**
    with the ZIP in `maps/` for your Bitwig version, leaving it compressed. Not needed on 6.1.7.
 3. In Patchbay, choose your unmodified Bitwig installation in Settings, then use
-   **Mods → Add Mod…** to add all 25 ZIPs for your OS. Do not mix platform sets.
-4. Enable the mods you want and click **Load**.
+   **Mods → Add Mod…** to add all 25 ZIPs from `mods/`.
+4. Enable the mods you want (plus the 3 frameworks) and click **Load**.
 
-Updating from 6.0.0-dev.2 or an earlier 6.0.1-dev.1 build: add the new ZIPs over the old ones; Patchbay replaces mods with the same id.
+Updating from 6.0.0-dev.2 or 6.0.1-dev.1: add the new ZIPs over the old ones (or update in Patchbay Launcher); Patchbay replaces mods with the same id.
 
-Included: 22 Superpowers mods, now with **Clean Waveforms**, and the 3 required frameworks (Actions and
-Menus, Inspector, Preferences). Audio Tools still needs its external runtime.
+Included: 22 Superpowers mods (including **Clean Waveforms**). Audio Tools still needs its external runtime.
 
-**New in 6.0.1-dev.1**
+**New in 6.0.2-dev.1**
 
-- **Clean Waveforms is back, in our own version (5.3):** filled, rounded waveforms drawn from Bitwig's own
-  peaks, with no lag and no trail under the cursor or playhead.
-- **One download on every OS:** each platform ZIP carries its map packs in `maps/`.
-- **Bitwig 6.1.8–6.1.10 on macOS, and 6.1.7, 6.1.9, 6.1.10 on Windows and Linux** through the included map packs.
-- **Same placement as the Superpowers installer:** Freeze rows back at the top of the track menu,
-  Assign Group Color right under the colours, and the read-only **Chord** row under Key in the Note Inspector.
-- **Fixed:**
-  - **Performance & UI responsiveness:** eliminates multi-second UI freezes when opening the default project, placing MIDI notes / opening the Note Inspector, and applying Glissando (lazy binary-indexed symbol tables + O(1) cached reflection, plus stripping unused tables for ~80–90 MB smaller downloads).
-  - **Audio to MIDI timing:** bounced clips (which include Bitwig's silent bounce tail in the WAV file), trimmed/cropped clips, warped/stretched clips, looped clips and reversed clips now map extracted notes through Bitwig's native clip/event timing instead of compressing notes across the full WAV file duration.
-  - **Freeze on Bitwig 6.1.10:** no longer freezes the UI or spikes GC after freezing a track.
-  - **Capture MIDI with the loop on:** notes are placed from the playhead position at the click, folded into the loop, instead of keeping only the last 2 or 3 chords.
-  - **Cmd+G on 6.1.10:** no longer crashes with Group Summary enabled.
-  - **Bitwig 6.1.8 and later:** MIDI Tools, Freeze rows and the Capture toolbar button are shown again (including Windows and Linux 6.1.9–6.1.10).
+- **Universal mods across macOS, Windows, and Linux:** one `<mod-id>-6.0.2-dev.1.zip` per mod works on all three operating systems (no platform suffixes or Patchbay Launcher file filter required).
+- **Full Patchbay Launcher compliance:** `<mod-id>/mod.json` manifests committed in this repository, official Patchbay categories, full framework `requires`, and no duplicated third-party framework assets in the release.
+- **Includes all 6.0.1-dev.1 improvements:** Clean Waveforms 5.3, lazy binary-indexed symbol tables + O(1) cached reflection (eliminates multi-second UI freezes and trims ~80–90 MB), Audio to MIDI native clip/warp/loop/reverse timing, Freeze on 6.1.10, Capture MIDI loop folding, and Bitwig 6.1.8–6.1.10 support via map packs.
 
 Offline checks don't cover every project, plug-in or workflow. Save and back up your projects before trying a new version.
 
-[Release notes](https://github.com/kalifrn6-art/bitwig-superpowers/releases/tag/superpowers-patchbay-6.0.1-dev.1) · [SHA-256 checksums](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.1-dev.1/SHA256SUMS-6.0.1-dev.1.txt) · [Feature tour](https://kalifrn.com/superpowers/)
-
-### Patchbay Launcher catalog
-
-All 25 inner ZIPs per platform are also published as individual release assets. Add a
-**Mods** source for repository `kalifrn6-art/bitwig-superpowers` and use the filter for your OS:
-
-| Platform | Source filter |
-|---|---|
-| macOS | `*.macos.zip` |
-| Windows (experimental) | `*.windows.zip` |
-| Linux (experimental) | `*.linux.zip` |
-
-Assets use `<mod-id>-6.0.1-dev.1.<platform>.zip`. The Preferences framework is
-`preferences-composition-framework-1.0.0-platform.<platform>.zip`. Select all three frameworks
-(**Actions and Menus**, **Inspector**, **Preferences**) explicitly, and use only one platform filter.
+[Release notes](https://github.com/kalifrn6-art/bitwig-superpowers/releases/tag/superpowers-patchbay-6.0.2-dev.1) · [SHA-256 checksums](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-patchbay-6.0.2-dev.1/SHA256SUMS-6.0.2-dev.1.txt) · [Feature tour](https://kalifrn.com/superpowers/)
 
 ### Previous releases
 

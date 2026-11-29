@@ -1,0 +1,140 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-track-keys",
+    "name": "Arranger: Track Fold & Expand Shortcuts (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Left/Right shortcuts to fold/unfold group tracks and collapse/expand track heights (Shift+Left/Right for group height). Disable standalone track-collapse-keys if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.trackkeys.TrackKeyHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.app.Hvv.kwH": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/CHR",
+      "name": "vpw",
+      "descriptor": "()V"
+    },
+    "aCZ.H_": {
+      "kind": "method",
+      "owner": "aBW",
+      "name": "G_",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.app.Hvv.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/CHR",
+      "name": "cfM",
+      "descriptor": "(LdRp;)V"
+    },
+    "aZJ.Gef": {
+      "kind": "method",
+      "owner": "aYp",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/kWY;ZZZLaYw;)V"
+    },
+    "dSY.beI": {
+      "kind": "method",
+      "owner": "dRp",
+      "name": "cfM",
+      "descriptor": "(LeoT;Ljava/util/List;)Ljava/util/List;"
+    },
+    "drf.Gef": {
+      "kind": "method",
+      "owner": "dpN",
+      "name": "MRY",
+      "descriptor": "(LdmX;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "track-keys-app-actions",
+      "target": "com.bitwig.flt.app.Hvv.kwH",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "appActions",
+        "descriptor": "(Lcom/bitwig/flt/app/CHR;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "track-keys-panel-actions",
+      "target": "aCZ.H_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "panelActions",
+        "descriptor": "(LaBW;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "track-keys-default-keymap",
+      "target": "com.bitwig.flt.app.Hvv.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "defaults",
+        "descriptor": "(LdRp;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "track-keys-install",
+      "target": "aZJ.Gef",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "install",
+        "descriptor": "(LaYp;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "track-keys-resolve-entry",
+      "target": "dSY.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "resolveEntry",
+        "descriptor": "(LdRp;LeoT;Ljava/util/List;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "track-keys-resolve",
+      "target": "dSY.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "resolve",
+        "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "drf.Gef"
+  ],
+  "requires": [
+    {
+      "id": "superpowers-group-height",
+      "min_version": "6.0.0-dev.1"
+    }
+  ]
+}

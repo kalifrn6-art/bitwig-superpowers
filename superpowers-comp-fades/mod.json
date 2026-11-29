@@ -1,0 +1,53 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-comp-fades",
+    "name": "Arranger: Comp Fades (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Automatically applies anti-click fades after audio comp baking, including exposed leading edges and short takes."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.compfades.CompFadeHooks"
+  },
+  "targets": {
+    "jZG.vhT": {
+      "kind": "method",
+      "owner": "jZG",
+      "name": "vhT",
+      "descriptor": "(Lcom/bitwig/base/geom/jJa;)V"
+    },
+    "jZG.wvR": {
+      "kind": "method",
+      "owner": "jZG",
+      "name": "wvR",
+      "descriptor": "(Z)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "fade-final-comp-bake",
+      "target": "jZG.vhT",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "jZG.wvR",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "bake",
+        "descriptor": "(LjZG;Z)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "jZG.wvR"
+  ]
+}

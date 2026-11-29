@@ -1,0 +1,92 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-clean-waveforms",
+    "name": "Arranger: Clean Waveforms (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Draws filled, rounded waveforms with a zero-crossing line directly from Bitwig's native peaks with zero lag and no cursor trail. Do not enable together with other waveform mods."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.cleanwaveforms.CleanWaveformHooks"
+  },
+  "targets": {
+    "bsy.beI": {
+      "kind": "method",
+      "owner": "brj",
+      "name": "cfM",
+      "descriptor": "()V"
+    },
+    "btq.beI": {
+      "kind": "method",
+      "owner": "bsa",
+      "name": "cfM",
+      "descriptor": "(Ldve;Lcom/bitwig/graphics/SYo;[Z[FI[IJJJIDZZZ)V"
+    },
+    "btq.beI-2": {
+      "kind": "method",
+      "owner": "bsa",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/vna;IDD[ID)V"
+    },
+    "com.bitwig.graphics.ijY.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/graphics/SYo",
+      "name": "cfM",
+      "descriptor": "(JJII[Z[F[IIZ)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "clean-waveforms-timeline",
+      "target": "bsy.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "btq.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "timeline",
+        "descriptor": "(Ldve;Lcom/bitwig/graphics/SYo;[Z[FI[IJJJIDZZZ)V",
+        "args": []
+      }
+    },
+    {
+      "id": "clean-waveforms-resource",
+      "target": "btq.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "btq.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "resource",
+        "descriptor": "(Ldve;Lcom/bitwig/graphics/SYo;[Z[FI[IJJJIDZZZ)V",
+        "args": []
+      }
+    },
+    {
+      "id": "clean-waveforms-pack",
+      "target": "btq.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "com.bitwig.graphics.ijY.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "pack",
+        "descriptor": "(Lcom/bitwig/graphics/SYo;JJII[Z[F[IIZ)V",
+        "args": []
+      }
+    }
+  ]
+}

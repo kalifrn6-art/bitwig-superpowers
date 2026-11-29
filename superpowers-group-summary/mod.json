@@ -1,0 +1,110 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-group-summary",
+    "name": "Arranger: Group Summary Opacity (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Renders lighter, cleaner expanded group summary clips without fading Bitwig's native borders, configurable in Settings > Superpowers."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.groupsummary.SummaryHooks"
+  },
+  "targets": {
+    "brq": {
+      "kind": "class",
+      "class": "brq"
+    },
+    "bpq.sa": {
+      "kind": "method",
+      "owner": "bpq",
+      "name": "sa",
+      "descriptor": "()Lcom/bitwig/graphics/NEs;"
+    },
+    "com.bitwig.flt.widget.core.timeline.eto.vhT": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/eto",
+      "name": "vhT",
+      "descriptor": "(Lcom/bitwig/graphics/NEs;Lcom/bitwig/flt/document/core/iface/SCA;DDLcom/bitwig/base/geom/IqL;Z)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.eto.E3I": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/eto",
+      "name": "E3I",
+      "descriptor": "(Lcom/bitwig/graphics/NEs;Lcom/bitwig/flt/document/core/iface/IAj;LP3b;DDLcom/bitwig/base/geom/IqL;Z)V"
+    },
+    "brq.vhT": {
+      "kind": "field",
+      "owner": "brq",
+      "name": "vhT",
+      "descriptor": "Lcom/bitwig/flt/document/core/iface/SCA;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "summary-content-graphics",
+      "target": "brq",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "bpq.sa"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "graphics",
+        "descriptor": "(Lbrq;)Lcom/bitwig/graphics/NEs;",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "summary-event-content",
+      "target": "com.bitwig.flt.widget.core.timeline.eto.vhT",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.widget.core.timeline.eto.E3I",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "content",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/eto;Lcom/bitwig/graphics/NEs;Lcom/bitwig/flt/document/core/iface/IAj;LP3b;DDLcom/bitwig/base/geom/IqL;Z)V",
+        "args": []
+      }
+    }
+  ],
+  "fields": [
+    {
+      "id": "cached",
+      "owner": "brq",
+      "name": "superpowers_group_summary$graphics",
+      "descriptor": "Ljava/lang/Object;"
+    }
+  ],
+  "opens": [
+    "brq.vhT",
+    "com.bitwig.flt.widget.core.timeline.eto.E3I"
+  ],
+  "registrations": [
+    {
+      "id": "settings",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ]
+}

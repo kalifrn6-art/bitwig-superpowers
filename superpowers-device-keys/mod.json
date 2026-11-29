@@ -1,0 +1,134 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-device-keys",
+    "name": "Devices: Collapse & Expand Shortcuts (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds keyboard shortcuts to toggle device active state and collapse or expand selected devices in the device chain. Disable standalone device-collapse-keys / device-toggle-enabled-key if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.devicekeys.DeviceKeyHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.app.Hvv.kwH": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/CHR",
+      "name": "vpw",
+      "descriptor": "()V"
+    },
+    "aCZ.H_": {
+      "kind": "method",
+      "owner": "aBW",
+      "name": "G_",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.app.Hvv.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/CHR",
+      "name": "cfM",
+      "descriptor": "(LdRp;)V"
+    },
+    "com.bitwig.flt.widget.core.device.Yop.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/device/THR",
+      "name": "MRY",
+      "descriptor": "(LFAu;I)V"
+    },
+    "dSY.beI": {
+      "kind": "method",
+      "owner": "dRp",
+      "name": "cfM",
+      "descriptor": "(LeoT;Ljava/util/List;)Ljava/util/List;"
+    },
+    "drf.Gef": {
+      "kind": "method",
+      "owner": "dpN",
+      "name": "MRY",
+      "descriptor": "(LdmX;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "device-keys-app-actions",
+      "target": "com.bitwig.flt.app.Hvv.kwH",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "appActions",
+        "descriptor": "(Lcom/bitwig/flt/app/CHR;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "device-keys-panel-actions",
+      "target": "aCZ.H_",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "panelActions",
+        "descriptor": "(LaBW;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "device-keys-default-keymap",
+      "target": "com.bitwig.flt.app.Hvv.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "defaults",
+        "descriptor": "(LdRp;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "device-keys-install",
+      "target": "com.bitwig.flt.widget.core.device.Yop.Gef",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "install",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/device/THR;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "device-keys-resolve-entry",
+      "target": "dSY.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "resolveEntry",
+        "descriptor": "(LdRp;LeoT;Ljava/util/List;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "device-keys-resolve",
+      "target": "dSY.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "resolve",
+        "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "drf.Gef"
+  ]
+}

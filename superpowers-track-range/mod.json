@@ -1,0 +1,92 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-track-range",
+    "name": "Arranger: Shift-Select Across Groups (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Allows Shift-clicking track headers to select visible track ranges smoothly across expanded group boundaries. Disable standalone shift-select-across-groups if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.trackrange.RangeHooks"
+  },
+  "targets": {
+    "SPP.vhT": {
+      "kind": "method",
+      "owner": "SPP",
+      "name": "vhT",
+      "descriptor": "(LKbL;LKbL;)Ljava/util/List;"
+    },
+    "euA.vhT": {
+      "kind": "method",
+      "owner": "euA",
+      "name": "vhT",
+      "descriptor": "(LOfn;LKbL;LKbL;Ljava/util/Collection;)V"
+    },
+    "euA.a_": {
+      "kind": "method",
+      "owner": "euA",
+      "name": "a_",
+      "descriptor": "(LOfn;)V"
+    },
+    "euA.E3I": {
+      "kind": "method",
+      "owner": "euA",
+      "name": "E3I",
+      "descriptor": "(LSPP;LKbL;LKbL;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "track-range-0",
+      "target": "SPP.vhT",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "euA.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "range0",
+        "descriptor": "(LeuA;LOfn;LKbL;LKbL;Ljava/util/Collection;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "track-range-1",
+      "target": "euA.a_",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "euA.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "range1",
+        "descriptor": "(LeuA;LOfn;LKbL;LKbL;Ljava/util/Collection;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "track-range-2",
+      "target": "euA.E3I",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "euA.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "range2",
+        "descriptor": "(LeuA;LOfn;LKbL;LKbL;Ljava/util/Collection;)V",
+        "args": []
+      }
+    }
+  ]
+}

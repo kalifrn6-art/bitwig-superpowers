@@ -1,0 +1,937 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-midi-comp",
+    "name": "Piano Roll: MIDI Comping (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds full take-lane comping for MIDI clips: loop-pass take recording, Comping mode, take cycling, note-edge region snap, and arrow keys to move or resize comp regions."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.midicomp.MidiCompHooks"
+  },
+  "targets": {
+    "AKT.beI": {
+      "kind": "method",
+      "owner": "dGu",
+      "name": "cfM",
+      "descriptor": "(Ljava/util/List;)V"
+    },
+    "AKT": {
+      "kind": "class",
+      "class": "dGu"
+    },
+    "dfD.beI": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;ILjava/util/List;)V"
+    },
+    "dfD.sCA": {
+      "kind": "method",
+      "owner": "der",
+      "name": "Hnt",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;I)Ljava/util/List;"
+    },
+    "dfD.Gef": {
+      "kind": "method",
+      "owner": "der",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;I)I"
+    },
+    "dfD.beI-2": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;II)Lcom/bitwig/ramona/core/oDc;"
+    },
+    "dfD.beI-3": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;ILcom/bitwig/ramona/core/oDc;)I"
+    },
+    "dfD.beI-4": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;ILcom/bitwig/ramona/core/oDc;I)V"
+    },
+    "dfD.beI-5": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;ILcom/bitwig/ramona/core/oDc;IZ)V"
+    },
+    "dfD.beI-6": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;I)V"
+    },
+    "dfD.Gef-2": {
+      "kind": "method",
+      "owner": "der",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;ILbeB;)V"
+    },
+    "dfD.beI-7": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/OLR;ILbeB;)V"
+    },
+    "PBe.beI": {
+      "kind": "method",
+      "owner": "OyH",
+      "name": "cfM",
+      "descriptor": "(DZ)V"
+    },
+    "PBe.Gef": {
+      "kind": "method",
+      "owner": "OyH",
+      "name": "MRY",
+      "descriptor": "(Z)V"
+    },
+    "aJX.beI": {
+      "kind": "method",
+      "owner": "aIR",
+      "name": "cfM",
+      "descriptor": "(LXtM;Luxj;LbiQ;LaIW;ZLaMh;Ljava/lang/Boolean;)Ldve;"
+    },
+    "aJX.MgQ": {
+      "kind": "method",
+      "owner": "aIR",
+      "name": "FzB",
+      "descriptor": "(Luxj;LbiQ;LaIW;ZLaMh;)LdVz;"
+    },
+    "Q3V.sCA": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "Hnt",
+      "descriptor": "(LQPT;)V"
+    },
+    "ion.Anf": {
+      "kind": "method",
+      "owner": "QPT",
+      "name": "hUR",
+      "descriptor": "()Z"
+    },
+    "EBO": {
+      "kind": "class",
+      "class": "FQE"
+    },
+    "ion.beI": {
+      "kind": "method",
+      "owner": "QPT",
+      "name": "cfM",
+      "descriptor": "(Lhqk;)Z"
+    },
+    "HSH.beI": {
+      "kind": "method",
+      "owner": "PUL",
+      "name": "cfM",
+      "descriptor": "(ZZZZZ)Z"
+    },
+    "AWo.mEL": {
+      "kind": "method",
+      "owner": "hqk",
+      "name": "tp2",
+      "descriptor": "()Z"
+    },
+    "Q3V.Gef": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "MRY",
+      "descriptor": "(Lhqk;)V"
+    },
+    "Q3V.beI": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "cfM",
+      "descriptor": "(Lhqk;LPUL;)V"
+    },
+    "Q3V.Gef-2": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "MRY",
+      "descriptor": "(LPUL;)V"
+    },
+    "Q3V.beI-2": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "cfM",
+      "descriptor": "(Luxj;)V"
+    },
+    "T.beI": {
+      "kind": "method",
+      "owner": "twb",
+      "name": "cfM",
+      "descriptor": "(LaAj;)V"
+    },
+    "Q3V.Gef-3": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "MRY",
+      "descriptor": "(Luxj;)V"
+    },
+    "Q3V.beI-3": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "cfM",
+      "descriptor": "(LXtM;LSEC;)V"
+    },
+    "Q3V.unz": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "UNj",
+      "descriptor": "(LPUL;)V"
+    },
+    "Q3V.XzC": {
+      "kind": "method",
+      "owner": "SEC",
+      "name": "ifN",
+      "descriptor": "()V"
+    },
+    "aNi.beI": {
+      "kind": "method",
+      "owner": "aMh",
+      "name": "cfM",
+      "descriptor": "(LPUL;LbiQ;)V"
+    },
+    "dog.beI": {
+      "kind": "method",
+      "owner": "dmQ",
+      "name": "cfM",
+      "descriptor": "(LdmX;Ljava/lang/Runnable;)LdmQ;"
+    },
+    "aNi.Gef": {
+      "kind": "method",
+      "owner": "aMh",
+      "name": "MRY",
+      "descriptor": "(LPUL;LbiQ;LaZv;)V"
+    },
+    "bke.sCA": {
+      "kind": "method",
+      "owner": "biQ",
+      "name": "Hnt",
+      "descriptor": "(LXtM;)LpPb;"
+    },
+    "cxg.Anf": {
+      "kind": "method",
+      "owner": "pPb",
+      "name": "hUR",
+      "descriptor": "()LAQw;"
+    },
+    "aNi.init": {
+      "kind": "method",
+      "owner": "aMh",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dSY.beI": {
+      "kind": "method",
+      "owner": "dRp",
+      "name": "cfM",
+      "descriptor": "(LeoT;Ljava/util/List;)Ljava/util/List;"
+    },
+    "xdF": {
+      "kind": "class",
+      "class": "RkI"
+    },
+    "aNk": {
+      "kind": "class",
+      "class": "aMi"
+    },
+    "aOq": {
+      "kind": "class",
+      "class": "aNk"
+    },
+    "Q3V.PJ3": {
+      "kind": "field",
+      "owner": "SEC",
+      "name": "iHb",
+      "descriptor": "Z"
+    },
+    "IgL.init": {
+      "kind": "method",
+      "owner": "Qbl",
+      "name": "<init>",
+      "descriptor": "(LqIC;LuGG;LXuI;)V"
+    },
+    "com.bitwig.flt.document.core.iface.clipboard.DocumentInsertionPoint.init": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/iface/clipboard/DocumentInsertionPoint",
+      "name": "<init>",
+      "descriptor": "(LICh;)V"
+    },
+    "com.bitwig.ramona.core.jyE.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/AVL",
+      "name": "cfM",
+      "descriptor": "(Ljava/lang/String;[Lcom/bitwig/ramona/core/IOJ;)Z"
+    },
+    "com.bitwig.ramona.core.ytz.af": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/oDc",
+      "name": "vpw",
+      "descriptor": "(Lcom/bitwig/ramona/core/oDc;)V"
+    },
+    "com.bitwig.ramona.core.ytz.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/oDc",
+      "name": "cfM",
+      "descriptor": "(LdeT;Lcom/bitwig/ramona/core/oDc;)V"
+    },
+    "com.bitwig.ramona.core.ytz.beI-2": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/oDc",
+      "name": "cfM",
+      "descriptor": "(LdeT;Lcom/bitwig/ramona/core/oDc;Lcom/bitwig/ramona/core/oDc;I)V"
+    },
+    "com.bitwig.ramona.core.ytz.beI-3": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/oDc",
+      "name": "cfM",
+      "descriptor": "(LdeT;Lcom/bitwig/ramona/core/oDc;Lcom/bitwig/ramona/core/oDc;IZ)V"
+    },
+    "dfD.beI-8": {
+      "kind": "method",
+      "owner": "der",
+      "name": "cfM",
+      "descriptor": "(LdeN;Ljava/util/List;)V"
+    },
+    "dfD.unz": {
+      "kind": "method",
+      "owner": "der",
+      "name": "UNj",
+      "descriptor": "()Lcom/bitwig/ramona/core/oDc;"
+    },
+    "dtt.init": {
+      "kind": "method",
+      "owner": "drX",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.init": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "eHx.Ml2": {
+      "kind": "method",
+      "owner": "ooB",
+      "name": "jFL",
+      "descriptor": "()Z"
+    }
+  },
+  "hooks": [
+    {
+      "id": "midi-comp-fields",
+      "target": "AKT.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "fields",
+        "descriptor": "(LdGu;Ljava/util/List;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-fields-registered",
+      "target": "AKT.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "fieldsRegistered",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-set-raw",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.beI"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "setRaw",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;ILjava/util/List;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-list",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.sCA"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "list",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;I)Ljava/util/List;",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-size",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.Gef"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "size",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;I)I",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-at",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.beI-2"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "at",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;II)Lcom/bitwig/ramona/core/oDc;",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-index-of",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.beI-3"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "indexOf",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;ILcom/bitwig/ramona/core/oDc;)I",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-insert",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.beI-4"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "insert",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;ILcom/bitwig/ramona/core/oDc;I)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3",
+          "arg4"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-remove",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.beI-5"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "remove",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;ILcom/bitwig/ramona/core/oDc;IZ)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3",
+          "arg4",
+          "arg5"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-clear",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.beI-6"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "clear",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;I)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-add-listener",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.Gef-2"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "addListener",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;ILbeB;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-remove-listener",
+      "target": "AKT",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "dfD.beI-7"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "removeListener",
+        "descriptor": "(LdGu;Lcom/bitwig/ramona/core/OLR;ILbeB;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-pass-start-entry",
+      "target": "PBe.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "passStartEntry",
+        "descriptor": "(LOyH;Z)V",
+        "args": [
+          "this",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-pass-start",
+      "target": "PBe.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "passStarted",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-pass-end",
+      "target": "PBe.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "passEnded",
+        "descriptor": "(LOyH;Z)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-pass-closed",
+      "target": "PBe.Gef",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "passClosed",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-editor",
+      "target": "aJX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aJX.MgQ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "comping",
+        "descriptor": "(LaIR;Luxj;LbiQ;LaIW;ZLaMh;)LdVz;",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-editor-view",
+      "target": "aJX.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "compingView",
+        "descriptor": "(Ldve;)Ldve;",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-listed",
+      "target": "Q3V.sCA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "ion.Anf",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "listed",
+        "descriptor": "(LQPT;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-layers",
+      "target": "EBO",
+      "transform": "ADD_METHOD",
+      "method": {
+        "from_target": "ion.beI"
+      },
+      "body": {
+        "template": "CALL_STATIC_ONLY"
+      },
+      "bridge": {
+        "method": "layers",
+        "descriptor": "(LFQE;Lhqk;)Z",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-offer-keep",
+      "target": "HSH.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "AWo.mEL",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "offerInKeep",
+        "descriptor": "(Lhqk;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-offer-select",
+      "target": "Q3V.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "AWo.mEL",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "offerInSelect",
+        "descriptor": "(Lhqk;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-keep-restore",
+      "target": "Q3V.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "HSH.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepInRestore",
+        "descriptor": "(LPUL;ZZZZZ)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-keep-select",
+      "target": "Q3V.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "HSH.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keepInSelect",
+        "descriptor": "(LPUL;ZZZZZ)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-restore",
+      "target": "Q3V.Gef-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Q3V.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "restore",
+        "descriptor": "(LSEC;Lhqk;LPUL;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-mode-set",
+      "target": "Q3V.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "modeSet",
+        "descriptor": "(LSEC;Luxj;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-snapshot",
+      "target": "T.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Q3V.Gef-3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "snapshot",
+        "descriptor": "(LSEC;Luxj;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-sync",
+      "target": "Q3V.beI-3",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Q3V.unz",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sync",
+        "descriptor": "(LSEC;LPUL;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-publish",
+      "target": "Q3V.XzC",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rebuild",
+        "descriptor": "(LSEC;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-publish-end",
+      "target": "Q3V.XzC",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "rebuilt",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-previous-take",
+      "target": "aNi.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dog.beI",
+        "occurrence": 13
+      },
+      "bridge": {
+        "method": "previousTake",
+        "descriptor": "(LdmX;Ljava/lang/Runnable;)LdmQ;",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-next-take",
+      "target": "aNi.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dog.beI",
+        "occurrence": 13
+      },
+      "bridge": {
+        "method": "nextTake",
+        "descriptor": "(LdmX;Ljava/lang/Runnable;)LdmQ;",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-footer-mode",
+      "target": "aNi.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bke.sCA",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "footerMode",
+        "descriptor": "(LbiQ;LXtM;)LpPb;",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-footer",
+      "target": "aNi.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "cxg.Anf",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "footer",
+        "descriptor": "(LpPb;)LAQw;",
+        "args": []
+      }
+    },
+    {
+      "id": "midi-comp-keys-install",
+      "target": "aNi.init",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "installKeys",
+        "descriptor": "(LaMh;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-keys-resolve-entry",
+      "target": "dSY.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "keysEntry",
+        "descriptor": "(LdRp;LeoT;Ljava/util/List;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "midi-comp-keys-resolve",
+      "target": "dSY.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "keysResolve",
+        "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+        "args": []
+      }
+    }
+  ],
+  "fields": [
+    {
+      "id": "store",
+      "owner": "xdF",
+      "name": "superpowers_midi_comp$store",
+      "descriptor": "Ljava/lang/Object;"
+    }
+  ],
+  "opens": [
+    "IgL.init",
+    "Q3V.PJ3",
+    "aJX.MgQ",
+    "aNk",
+    "aOq",
+    "com.bitwig.flt.document.core.iface.clipboard.DocumentInsertionPoint.init",
+    "com.bitwig.ramona.core.jyE.beI",
+    "com.bitwig.ramona.core.ytz.af",
+    "com.bitwig.ramona.core.ytz.beI",
+    "com.bitwig.ramona.core.ytz.beI-2",
+    "com.bitwig.ramona.core.ytz.beI-3",
+    "dfD.beI-8",
+    "dfD.unz",
+    "dtt.init",
+    "dwF.init",
+    "eHx.Ml2"
+  ]
+}

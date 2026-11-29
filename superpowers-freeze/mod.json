@@ -1,0 +1,361 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-freeze",
+    "name": "Arranger: Track Freeze (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Freezes and unfreezes tracks and groups in place with a single queue progress window, frozen clip visuals with hatched tails, and plug-in state restoration."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.freeze.FreezeHooks"
+  },
+  "targets": {
+    "lmg.sCA": {
+      "kind": "method",
+      "owner": "aSK",
+      "name": "Hnt",
+      "descriptor": "()V"
+    },
+    "PiT.beI": {
+      "kind": "method",
+      "owner": "xJo",
+      "name": "cfM",
+      "descriptor": "(LaSK;)V"
+    },
+    "bsD.beI": {
+      "kind": "method",
+      "owner": "bro",
+      "name": "cfM",
+      "descriptor": "(LuWw;LMQG;Lcom/bitwig/flt/document/core/iface/pHd;Lcom/bitwig/graphics/SYo;LlbB;DDDLcom/bitwig/base/geom/DoubleRectangle;Liok;ZLiok;ID)V"
+    },
+    "bsy.beI": {
+      "kind": "method",
+      "owner": "brj",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/pHd;LAWA;Lcom/bitwig/graphics/SYo;LlbB;LLA1;LMQG;DDLuWw;JILiok;ID)V"
+    },
+    "brp.beI": {
+      "kind": "method",
+      "owner": "bqf",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/graphics/SYo;LOb;DDDZZDDDDDD)V"
+    },
+    "brp.beI-2": {
+      "kind": "method",
+      "owner": "bqf",
+      "name": "cfM",
+      "descriptor": "(LOb;Lcom/bitwig/graphics/SYo;Liok;DDDDDDDDDDDZZZZDDD)V"
+    },
+    "bFx.beI": {
+      "kind": "method",
+      "owner": "bEo",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;)V"
+    },
+    "bFx.byf": {
+      "kind": "method",
+      "owner": "bEo",
+      "name": "TMF",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;)Ljava/lang/String;"
+    },
+    "aGJ.beI": {
+      "kind": "method",
+      "owner": "aFK",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/kWY;LdKW;I)V"
+    },
+    "bFx.beI-2": {
+      "kind": "method",
+      "owner": "bEo",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;Lcom/bitwig/base/geom/LWw;)Ljava/lang/String;"
+    },
+    "aIk.beI": {
+      "kind": "method",
+      "owner": "aHj",
+      "name": "cfM",
+      "descriptor": "(LdKW;Lq;LiKU;)V"
+    },
+    "com.bitwig.flt.widget.core.timeline.KSR.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/widget/core/timeline/THB",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/graphics/SYo;DDLcom/bitwig/base/geom/tfK;)V"
+    },
+    "Fz.VNw": {
+      "kind": "field",
+      "owner": "lSj",
+      "name": "dvk",
+      "descriptor": "Z"
+    },
+    "Arq.beI": {
+      "kind": "method",
+      "owner": "DLy",
+      "name": "cfM",
+      "descriptor": "(ZLjava/lang/String;)V"
+    },
+    "ZIS.beI": {
+      "kind": "method",
+      "owner": "aLA",
+      "name": "cfM",
+      "descriptor": "(LpBi;)V"
+    },
+    "kd.init": {
+      "kind": "method",
+      "owner": "Zb1",
+      "name": "<init>",
+      "descriptor": "(LHpk;Ljava/util/concurrent/Executor;LCzc;)V"
+    },
+    "bupp.track-menu": {
+      "kind": "method",
+      "owner": "bmf",
+      "name": "cfM",
+      "descriptor": "(LdKW;Ldve;Lbig;LkbG;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "freeze-native-callsite",
+      "target": "lmg.sCA",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "PiT.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "freezeNative",
+        "descriptor": "(LxJo;LaSK;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-waveform-call-1",
+      "target": "bsD.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bsy.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "waveform1",
+        "descriptor": "(Lbrj;Lcom/bitwig/flt/document/core/iface/pHd;LAWA;Lcom/bitwig/graphics/SYo;LlbB;LLA1;LMQG;DDLuWw;JILiok;ID)V",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-waveform-call-2",
+      "target": "bsD.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bsy.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "waveform2",
+        "descriptor": "(Lbrj;Lcom/bitwig/flt/document/core/iface/pHd;LAWA;Lcom/bitwig/graphics/SYo;LlbB;LLA1;LMQG;DDLuWw;JILiok;ID)V",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-waveform-call-3",
+      "target": "bsD.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bsy.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "waveform3",
+        "descriptor": "(Lbrj;Lcom/bitwig/flt/document/core/iface/pHd;LAWA;Lcom/bitwig/graphics/SYo;LlbB;LLA1;LMQG;DDLuWw;JILiok;ID)V",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-waveform-call-4",
+      "target": "bsD.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bsy.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "waveform4",
+        "descriptor": "(Lbrj;Lcom/bitwig/flt/document/core/iface/pHd;LAWA;Lcom/bitwig/graphics/SYo;LlbB;LLA1;LMQG;DDLuWw;JILiok;ID)V",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-clip-painter-call",
+      "target": "brp.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "brp.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "clipPainter",
+        "descriptor": "(Lbqf;LOb;Lcom/bitwig/graphics/SYo;Liok;DDDDDDDDDDDZZZZDDD)V",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-clip-painter-context",
+      "target": "brp.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "context",
+        "descriptor": "(Lbqf;Lcom/bitwig/graphics/SYo;LOb;DDDD)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg13",
+          "arg17",
+          "arg19",
+          "arg21"
+        ]
+      }
+    },
+    {
+      "id": "freeze-track-icon-observer",
+      "target": "bFx.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bFx.byf",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "icon",
+        "descriptor": "(LbEo;Lcom/bitwig/flt/document/core/iface/RYd;)Ljava/lang/String;",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-static-track-icon-0",
+      "target": "aGJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "bFx.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "staticIcon0",
+        "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;Lcom/bitwig/base/geom/LWw;)Ljava/lang/String;",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-static-track-icon-1",
+      "target": "aIk.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "bFx.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "staticIcon1",
+        "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;Lcom/bitwig/base/geom/LWw;)Ljava/lang/String;",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-static-track-icon-2",
+      "target": "bFx.byf",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "bFx.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "staticIcon2",
+        "descriptor": "(Lcom/bitwig/flt/document/core/iface/RYd;Lcom/bitwig/base/geom/LWw;)Ljava/lang/String;",
+        "args": []
+      }
+    },
+    {
+      "id": "freeze-frozen-overlay-context",
+      "target": "com.bitwig.flt.widget.core.timeline.KSR.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "frozenOverlayContext",
+        "descriptor": "(Lcom/bitwig/flt/widget/core/timeline/THB;Lcom/bitwig/graphics/SYo;Lcom/bitwig/base/geom/tfK;)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg6"
+        ]
+      }
+    },
+    {
+      "id": "freeze-frozen-overlay",
+      "target": "com.bitwig.flt.widget.core.timeline.KSR.Gef",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "frozenOverlay",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "bupp-track-menu-entry",
+      "target": "bupp.track-menu",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "sp$trackMenu",
+        "descriptor": "(LdKW;Lbig;)V",
+        "args": [
+          "arg1",
+          "arg3"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "Arq.beI",
+    "Fz.VNw",
+    "ZIS.beI",
+    "brp.beI-2",
+    "kd.init"
+  ],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ]
+}

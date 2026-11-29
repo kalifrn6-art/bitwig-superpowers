@@ -1,0 +1,154 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-export-fx",
+    "name": "Project: Export Stems with Bus FX (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds an Export with Group, Return, and Master FX option to Bitwig's Export Audio dialog. Disable standalone stem-export-bus-fx if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.exportfx.ExportHooks"
+  },
+  "targets": {
+    "cKJ.Gef": {
+      "kind": "method",
+      "owner": "cJp",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/pHd;)V"
+    },
+    "dXL.IvP": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "HL",
+      "descriptor": "(Ldve;)V"
+    },
+    "cKJ.beI": {
+      "kind": "method",
+      "owner": "cJp",
+      "name": "cfM",
+      "descriptor": "(Ljava/util/List;[Ljava/lang/String;)V"
+    },
+    "com.bitwig.flt.document.core.iface.bMt.beI": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/iface/pHd",
+      "name": "cfM",
+      "descriptor": "(Ljava/util/List;[Ljava/lang/String;ZZLbuR;ZLoXh;ZLpME;ZLoBq;DDLgx3;LRN1;ZZI)V"
+    },
+    "com.bitwig.flt.document.core.master.CmH.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/g2L",
+      "name": "MRY",
+      "descriptor": "(Ljava/util/List;[Ljava/lang/String;ZZLbuR;ZLoXh;ZLpME;ZLoBq;DDLgx3;LRN1;ZZI)V"
+    },
+    "lKW.Gef": {
+      "kind": "method",
+      "owner": "kd",
+      "name": "MRY",
+      "descriptor": "(LYhp;)V"
+    },
+    "lKW.beI": {
+      "kind": "method",
+      "owner": "kd",
+      "name": "cfM",
+      "descriptor": "(ZLjava/lang/String;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "export-fx-dialog-entry",
+      "target": "cKJ.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "dialog",
+        "descriptor": "(LcJp;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "export-fx-dialog-option",
+      "target": "cKJ.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dXL.IvP",
+        "occurrence": 15
+      },
+      "bridge": {
+        "method": "option",
+        "descriptor": "(LdWb;Ldve;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "export-fx-names-entry",
+      "target": "cKJ.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "names",
+        "descriptor": "(LcJp;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "export-fx-names",
+      "target": "cKJ.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "target": "com.bitwig.flt.document.core.iface.bMt.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "export",
+        "descriptor": "(Lcom/bitwig/flt/document/core/iface/pHd;Ljava/util/List;[Ljava/lang/String;ZZLbuR;ZLoXh;ZLpME;ZLoBq;DDLgx3;LRN1;ZZI)V",
+        "args": []
+      }
+    },
+    {
+      "id": "export-fx-task-entry",
+      "target": "com.bitwig.flt.document.core.master.CmH.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "task",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/g2L;Ljava/util/List;[Ljava/lang/String;ZDD)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2",
+          "arg3",
+          "arg12",
+          "arg14"
+        ]
+      }
+    },
+    {
+      "id": "export-fx-task",
+      "target": "com.bitwig.flt.document.core.master.CmH.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "lKW.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "start",
+        "descriptor": "(Lkd;LYhp;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "lKW.beI"
+  ]
+}

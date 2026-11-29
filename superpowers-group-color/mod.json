@@ -1,0 +1,212 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-group-color",
+    "name": "Arranger: Assign Group Color (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Assign Group Color to the track color menu to propagate a group's color to all child tracks and inherit it on new tracks."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.groupcolor.GroupColorHooks"
+  },
+  "targets": {
+    "com.bitwig.flt.document.core.master.Kko.E3I": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/Kko",
+      "name": "E3I",
+      "descriptor": "(Lfx;)LycA;"
+    },
+    "com.bitwig.flt.document.core.master.Kko.E3I-2": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/Kko",
+      "name": "E3I",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/tcm;I)V"
+    },
+    "com.bitwig.flt.document.core.master.Kko.JQk": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/Kko",
+      "name": "JQk",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/tcm;I)V"
+    },
+    "com.bitwig.flt.document.core.master.WN2.vhT": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/WN2",
+      "name": "vhT",
+      "descriptor": "(Ljava/util/List;LVJL;)V"
+    },
+    "com.bitwig.flt.document.core.master.tcm.vhT": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/tcm",
+      "name": "vhT",
+      "descriptor": "(LVJL;)V"
+    },
+    "GIS.E3I": {
+      "kind": "method",
+      "owner": "GIS",
+      "name": "E3I",
+      "descriptor": "(Lfx;)V"
+    },
+    "ZTi.vhT": {
+      "kind": "method",
+      "owner": "ZTi",
+      "name": "vhT",
+      "descriptor": "(Ltcm;LZlx;Lcom/bitwig/base/async/sYG;)Z"
+    },
+    "ycA.fOG": {
+      "kind": "method",
+      "owner": "ycA",
+      "name": "fOG",
+      "descriptor": "()LycA;"
+    },
+    "bupp.track-menu": {
+      "kind": "method",
+      "owner": "bmr",
+      "name": "vhT",
+      "descriptor": "(LdLh;Ldvm;Lbit;Ld3A;)V"
+    },
+    "bupp.track-menu.colors": {
+      "kind": "method",
+      "owner": "dvm",
+      "name": "a_",
+      "descriptor": "(LdLh;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "group-color-created",
+      "target": "com.bitwig.flt.document.core.master.Kko.E3I",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "created",
+        "descriptor": "(LycA;Lcom/bitwig/flt/document/core/master/Kko;)LycA;",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "group-color-insert",
+      "target": "com.bitwig.flt.document.core.master.Kko.E3I-2",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "inserted",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/Kko;Lcom/bitwig/flt/document/core/master/tcm;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "group-color-insert-alt",
+      "target": "com.bitwig.flt.document.core.master.Kko.JQk",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "insertedAlt",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/Kko;Lcom/bitwig/flt/document/core/master/tcm;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "group-color-copy",
+      "target": "com.bitwig.flt.document.core.master.WN2.vhT",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.document.core.master.tcm.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "color",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/tcm;LVJL;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "group-color-arranger-new",
+      "target": "GIS.E3I",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "ZTi.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "arrangerNew",
+        "descriptor": "(LZTi;Ltcm;LZlx;Lcom/bitwig/base/async/sYG;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "group-color-arranger-capture",
+      "target": "GIS.E3I",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "ycA.fOG",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "capture",
+        "descriptor": "()LycA;",
+        "args": []
+      }
+    },
+    {
+      "id": "bupp-track-menu-entry",
+      "target": "bupp.track-menu",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "sp$trackMenu",
+        "descriptor": "(LdLh;Lbit;)V",
+        "args": [
+          "arg1",
+          "arg3"
+        ]
+      }
+    },
+    {
+      "id": "bupp-track-menu-after-colors",
+      "target": "bupp.track-menu",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "bupp.track-menu.colors",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sp$colorSection",
+        "descriptor": "(Ldvm;LdLh;)V",
+        "args": []
+      }
+    }
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "superpowers-freeze",
+      "min_version": "6.0.0-dev.1"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ]
+}

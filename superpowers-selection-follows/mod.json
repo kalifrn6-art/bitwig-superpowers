@@ -1,0 +1,116 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-selection-follows",
+    "name": "Piano Roll: Selection Follows Notes (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Keeps time selection bounds aligned with moved or edited notes in the Detail Editor. Disable standalone drag-selection-follows-content if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.selectionfollows.SelectionHooks"
+  },
+  "targets": {
+    "UcY.xwW": {
+      "kind": "method",
+      "owner": "UcY",
+      "name": "xwW",
+      "descriptor": "(Z)V"
+    },
+    "UcY.snJ": {
+      "kind": "method",
+      "owner": "UcY",
+      "name": "snJ",
+      "descriptor": "(Z)V"
+    },
+    "UcY.USF": {
+      "kind": "method",
+      "owner": "UcY",
+      "name": "USF",
+      "descriptor": "()V"
+    },
+    "UcY.Dcg": {
+      "kind": "method",
+      "owner": "UcY",
+      "name": "Dcg",
+      "descriptor": "()V"
+    },
+    "UcY.FeQ": {
+      "kind": "method",
+      "owner": "UcY",
+      "name": "FeQ",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "selection-bounds-0",
+      "target": "UcY.xwW",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "UcY.snJ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "recompute0",
+        "descriptor": "(LUcY;Z)V",
+        "args": []
+      }
+    },
+    {
+      "id": "selection-bounds-1",
+      "target": "UcY.USF",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "UcY.snJ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "recompute1",
+        "descriptor": "(LUcY;Z)V",
+        "args": []
+      }
+    },
+    {
+      "id": "selection-bounds-2",
+      "target": "UcY.Dcg",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "UcY.snJ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "recompute2",
+        "descriptor": "(LUcY;Z)V",
+        "args": []
+      }
+    },
+    {
+      "id": "selection-bounds-3",
+      "target": "UcY.FeQ",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "UcY.snJ",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "recompute3",
+        "descriptor": "(LUcY;Z)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "UcY.snJ"
+  ]
+}

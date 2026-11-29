@@ -1,0 +1,90 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-ramp-velocity",
+    "name": "Piano Roll: Velocity Ramp (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Start and End velocity ramp controls beneath the Piano Roll Velocity lane. Disable standalone ramp-velocity if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.ramp.RampVelocityHooks"
+  },
+  "targets": {
+    "aNi.vhT": {
+      "kind": "method",
+      "owner": "aNi",
+      "name": "vhT",
+      "descriptor": "(LaRB;Lbjf;LUzp;Lbpa;Lbpe;)Ldvm;"
+    },
+    "com.bitwig.ramona.core.fJC.SQ": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/fJC",
+      "name": "SQ",
+      "descriptor": "()Z"
+    },
+    "com.bitwig.ramona.core.fJC.vhT": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/fJC",
+      "name": "vhT",
+      "descriptor": "(Ljava/lang/String;[Lcom/bitwig/ramona/core/IoW;)Z"
+    },
+    "com.bitwig.ramona.core.fJC.zvF": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/fJC",
+      "name": "zvF",
+      "descriptor": "()V"
+    },
+    "dWx.init": {
+      "kind": "method",
+      "owner": "dWx",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dWx.b_": {
+      "kind": "method",
+      "owner": "dWx",
+      "name": "b_",
+      "descriptor": "(Lcom/bitwig/graphics/NEs;)V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "capture-expression-lane-context",
+      "target": "aNi.vhT",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "capture",
+        "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V",
+        "args": [
+          "this",
+          "arg3",
+          "arg4"
+        ]
+      }
+    },
+    {
+      "id": "wrap-velocity-lane-return",
+      "target": "aNi.vhT",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "wrap",
+        "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "com.bitwig.ramona.core.fJC.SQ",
+    "com.bitwig.ramona.core.fJC.vhT",
+    "com.bitwig.ramona.core.fJC.zvF",
+    "dWx.b_",
+    "dWx.init"
+  ]
+}

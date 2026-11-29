@@ -1,0 +1,105 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-group-height",
+    "name": "Arranger: Compact Group Height (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds a compact height toggle and per-group chevron for expanded group tracks, with a default height setting under Settings > Superpowers."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.groupheight.HeightHooks"
+  },
+  "targets": {
+    "aYB.vhT": {
+      "kind": "method",
+      "owner": "aYB",
+      "name": "vhT",
+      "descriptor": "(Ldvm;Lcom/bitwig/flt/document/core/iface/HBW;)V"
+    },
+    "dqM.vhT": {
+      "kind": "method",
+      "owner": "dqM",
+      "name": "vhT",
+      "descriptor": "(LIzo;)V"
+    },
+    "btY.kpO": {
+      "kind": "method",
+      "owner": "btY",
+      "name": "kpO",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/HBW;)Ldvm;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "group-height-context",
+      "target": "aYB.vhT",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "enter",
+        "descriptor": "(LaYB;Lcom/bitwig/flt/document/core/iface/HBW;)V",
+        "args": [
+          "this",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "group-height-rule",
+      "target": "aYB.vhT",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dqM.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "bind",
+        "descriptor": "(LdqM;LIzo;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "group-height-context-release",
+      "target": "aYB.vhT",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "leave",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "group-height-header",
+      "target": "btY.kpO",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "header",
+        "descriptor": "(Ldvm;Lcom/bitwig/flt/document/core/iface/HBW;)Ldvm;",
+        "args": [
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-browser-rank",
+    "name": "Browser: Smart Result Ranking (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Rank, Type, and Date columns, sticky headings, and accepted-use smart ranking to Bitwig's browser."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.browserrank.RankHooks"
+  },
+  "targets": {
+    "Db.beI": {
+      "kind": "method",
+      "owner": "CT",
+      "name": "cfM",
+      "descriptor": "(II)I"
+    },
+    "Db.beI-2": {
+      "kind": "method",
+      "owner": "CT",
+      "name": "cfM",
+      "descriptor": "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILqD;JLCW;)I"
+    },
+    "Db.beI-3": {
+      "kind": "method",
+      "owner": "CT",
+      "name": "cfM",
+      "descriptor": "(LqI;IBJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IBJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)I"
+    },
+    "Jy.init": {
+      "kind": "method",
+      "owner": "Jp",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "Dk.beI": {
+      "kind": "method",
+      "owner": "Df",
+      "name": "cfM",
+      "descriptor": "(LqI;)LDf;"
+    },
+    "Jy.beI": {
+      "kind": "method",
+      "owner": "Jp",
+      "name": "cfM",
+      "descriptor": "(LqI;)V"
+    },
+    "cEG.beI": {
+      "kind": "method",
+      "owner": "cDj",
+      "name": "cfM",
+      "descriptor": "(Lwt;)Ldve;"
+    },
+    "cGK.unz": {
+      "kind": "method",
+      "owner": "cFm",
+      "name": "UNj",
+      "descriptor": "(Lwz;)V"
+    },
+    "cGK.sSO": {
+      "kind": "method",
+      "owner": "cFm",
+      "name": "qFI",
+      "descriptor": "()Ldve;"
+    },
+    "cFX.beI": {
+      "kind": "method",
+      "owner": "cEz",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/pHd;LJp;LaXu;LJp;Ljava/lang/Runnable;Ljava/lang/Runnable;Z)V"
+    },
+    "cFX.beI-2": {
+      "kind": "method",
+      "owner": "cEz",
+      "name": "cfM",
+      "descriptor": "(Ldve;Legd;)LdSK;"
+    },
+    "dXL.Gef": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "MRY",
+      "descriptor": "(I[Ldve;)LdWb;"
+    },
+    "cHs.Gef": {
+      "kind": "method",
+      "owner": "cFV",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/flt/document/core/iface/pHd;LJp;Lcom/bitwig/flt/document_view_settings/hgq;)V"
+    },
+    "cHs.beI": {
+      "kind": "method",
+      "owner": "cFV",
+      "name": "cfM",
+      "descriptor": "(Ldve;Legd;)LdSK;"
+    },
+    "cDH.beI": {
+      "kind": "method",
+      "owner": "cCk",
+      "name": "cfM",
+      "descriptor": "(LdKW;LeoW;)V"
+    },
+    "aYN.Gef": {
+      "kind": "method",
+      "owner": "aXu",
+      "name": "MRY",
+      "descriptor": "(LJp;LJp;LaXK;LaXs;ZZ)V"
+    },
+    "aYN.beI": {
+      "kind": "method",
+      "owner": "aXu",
+      "name": "cfM",
+      "descriptor": "(Lwz;)V"
+    },
+    "aYN.ymo": {
+      "kind": "method",
+      "owner": "aXu",
+      "name": "E3",
+      "descriptor": "()V"
+    },
+    "aYL.beI": {
+      "kind": "method",
+      "owner": "aXs",
+      "name": "cfM",
+      "descriptor": "(LaXu;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.kEw.ymo": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/GiH",
+      "name": "E3",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.document.core.master.device.HBT.ymo": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/ImZ",
+      "name": "E3",
+      "descriptor": "()V"
+    },
+    "com.bitwig.flt.document.core.master.device.k3K.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/ISf",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/device/xlG;IZLcom/bitwig/base/async/lBQ;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.sgH.Gef": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/xlG",
+      "name": "MRY",
+      "descriptor": "(LlUL;Lcom/bitwig/flt/document/core/master/IbI;ZLcom/bitwig/base/async/lBQ;)V"
+    },
+    "com.bitwig.flt.document.core.master.device.sgH.Gef-2": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/document/core/master/device/xlG",
+      "name": "MRY",
+      "descriptor": "(Lcom/bitwig/flt/document/core/master/device/xlG;ZLcom/bitwig/base/async/lBQ;)V"
+    },
+    "Db": {
+      "kind": "class",
+      "class": "CT"
+    },
+    "CT.scr": {
+      "kind": "field",
+      "owner": "CH",
+      "name": "wGc",
+      "descriptor": "Ljava/util/Comparator;"
+    },
+    "Db.Gef": {
+      "kind": "field",
+      "owner": "CT",
+      "name": "MRY",
+      "descriptor": "LDf;"
+    },
+    "aYQ.sCA": {
+      "kind": "field",
+      "owner": "aXx",
+      "name": "Hnt",
+      "descriptor": "Lwz;"
+    },
+    "aYV.MgQ": {
+      "kind": "field",
+      "owner": "aXC",
+      "name": "FzB",
+      "descriptor": "Lgtp;"
+    },
+    "Dk.init": {
+      "kind": "method",
+      "owner": "Df",
+      "name": "<init>",
+      "descriptor": "(LqI;Ljava/util/Comparator;)V"
+    },
+    "aYQ.beI": {
+      "kind": "method",
+      "owner": "aXx",
+      "name": "cfM",
+      "descriptor": "(Lwz;)V"
+    },
+    "cDH.beI-2": {
+      "kind": "method",
+      "owner": "cCk",
+      "name": "cfM",
+      "descriptor": "(Ldve;Legd;)LdSK;"
+    },
+    "cGK.nk_": {
+      "kind": "method",
+      "owner": "cFm",
+      "name": "nj_",
+      "descriptor": "()Leiy;"
+    },
+    "dBz.init": {
+      "kind": "method",
+      "owner": "dAa",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dBz.iK_": {
+      "kind": "method",
+      "owner": "dAa",
+      "name": "iJ_",
+      "descriptor": "()V"
+    },
+    "dpb.init": {
+      "kind": "method",
+      "owner": "dnI",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dpb.iH_": {
+      "kind": "method",
+      "owner": "dnI",
+      "name": "iG_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dpb.iK_": {
+      "kind": "method",
+      "owner": "dnI",
+      "name": "iJ_",
+      "descriptor": "()V"
+    },
+    "dpb.mL_": {
+      "kind": "method",
+      "owner": "dnI",
+      "name": "mK_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dpb.nj_": {
+      "kind": "method",
+      "owner": "dnI",
+      "name": "ni_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dsl.iH_": {
+      "kind": "method",
+      "owner": "dqO",
+      "name": "iG_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    },
+    "dwF.init": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "<init>",
+      "descriptor": "()V"
+    },
+    "dwF.iH_": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "iG_",
+      "descriptor": "()Lcom/bitwig/base/geom/SYo;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "rank-db-int-entry",
+      "target": "Db.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "intCompare",
+        "descriptor": "(LCT;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "rank-db-text-entry",
+      "target": "Db.beI-2",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "textCompare",
+        "descriptor": "(LCT;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "rank-db-int-packed",
+      "target": "Db.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "Db.beI-3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "packedInt",
+        "descriptor": "(LqI;IBJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IBJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-db-text-packed",
+      "target": "Db.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "Db.beI-3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "packedText",
+        "descriptor": "(LqI;IBJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;IBJLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)I",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-sorter-session-init",
+      "target": "Jy.init",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "Dk.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sessionSorter",
+        "descriptor": "(LqI;)LDf;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-sorter-session-mode",
+      "target": "Jy.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "Dk.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "modeSorter",
+        "descriptor": "(LqI;)LDf;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-row-entry",
+      "target": "cEG.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rowEntry",
+        "descriptor": "(LcDj;Lwt;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "rank-row",
+      "target": "cEG.beI",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "row",
+        "descriptor": "(Ldve;)Ldve;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-results-header",
+      "target": "cGK.unz",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cGK.sSO",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "resultsHeader",
+        "descriptor": "(LcFm;)Ldve;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-popup-viewport",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cFX.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "popupViewport",
+        "descriptor": "(LcEz;Ldve;Legd;)LdSK;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-popup-columns",
+      "target": "cFX.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "popupColumns",
+        "descriptor": "(I[Ldve;)LdWb;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-sidebar-viewport",
+      "target": "cHs.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "cHs.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sidebarViewport",
+        "descriptor": "(LcFV;Ldve;Legd;)LdSK;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-sidebar-columns",
+      "target": "cHs.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sidebarColumns",
+        "descriptor": "(I[Ldve;)LdWb;",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-heading-menu",
+      "target": "cDH.beI",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "headingMenu",
+        "descriptor": "(LcCk;LdKW;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "rank-popup-open",
+      "target": "aYN.Gef",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "popupOpen",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-popup-session",
+      "target": "aYN.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aYN.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "popupSession",
+        "descriptor": "(LaXu;Lwz;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-accept",
+      "target": "aYN.ymo",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aYL.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "accept",
+        "descriptor": "(LaXs;LaXu;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-new-device-entry",
+      "target": "com.bitwig.flt.document.core.master.device.kEw.ymo",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "newDeviceTask",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/GiH;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "rank-preset-entry",
+      "target": "com.bitwig.flt.document.core.master.device.HBT.ymo",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "presetTask",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/ImZ;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "rank-new-device-callback",
+      "target": "com.bitwig.flt.document.core.master.device.kEw.ymo",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.document.core.master.device.k3K.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "newDevice",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/ISf;Lcom/bitwig/flt/document/core/master/device/xlG;IZLcom/bitwig/base/async/lBQ;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-preset-file-callback",
+      "target": "com.bitwig.flt.document.core.master.device.HBT.ymo",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.document.core.master.device.sgH.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "presetFile",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/xlG;LlUL;Lcom/bitwig/flt/document/core/master/IbI;ZLcom/bitwig/base/async/lBQ;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "rank-preset-chain-callback",
+      "target": "com.bitwig.flt.document.core.master.device.HBT.ymo",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "com.bitwig.flt.document.core.master.device.sgH.Gef-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "presetChain",
+        "descriptor": "(Lcom/bitwig/flt/document/core/master/device/xlG;Lcom/bitwig/flt/document/core/master/device/xlG;ZLcom/bitwig/base/async/lBQ;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "CT.scr",
+    "Db",
+    "Db.Gef",
+    "Db.beI-3",
+    "Dk.beI",
+    "Dk.init",
+    "aYQ.beI",
+    "aYQ.sCA",
+    "aYV.MgQ",
+    "cDH.beI-2",
+    "cGK.nk_",
+    "cGK.sSO",
+    "dBz.iK_",
+    "dBz.init",
+    "dpb.iH_",
+    "dpb.iK_",
+    "dpb.init",
+    "dpb.mL_",
+    "dpb.nj_",
+    "dsl.iH_",
+    "dwF.iH_",
+    "dwF.init"
+  ],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    }
+  ]
+}

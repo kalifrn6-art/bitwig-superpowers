@@ -1,0 +1,63 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-audio-tools",
+    "name": "Audio Editor: Audio Tools \u2014 Stems, Audio to MIDI & Key (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Separate Stems, Audio to MIDI (with native clip warp/loop/reverse timing), and Detect Event Key to the audio clip context menu. Requires the optional Audio Tools Python runtime. Do not enable alongside individual audio-clip-* mods from shaboogen-dev/Mods."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.audiotools.AudioToolHooks"
+  },
+  "targets": {
+    "blT.beI": {
+      "kind": "method",
+      "owner": "bkF",
+      "name": "cfM",
+      "descriptor": "(LdKW;Ldve;Lbig;LkbG;)V"
+    },
+    "dMt.fpX": {
+      "kind": "method",
+      "owner": "dKW",
+      "name": "ELS",
+      "descriptor": "()V"
+    }
+  },
+  "hooks": [
+    {
+      "id": "audio-tools-menu-entry",
+      "target": "blT.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "menu",
+        "descriptor": "(Lbig;LkbG;)V",
+        "args": [
+          "arg3",
+          "arg4"
+        ]
+      }
+    },
+    {
+      "id": "audio-tools-menu",
+      "target": "blT.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dMt.fpX",
+        "occurrence": 3
+      },
+      "bridge": {
+        "method": "items",
+        "descriptor": "(LdKW;)V",
+        "args": []
+      }
+    }
+  ]
+}

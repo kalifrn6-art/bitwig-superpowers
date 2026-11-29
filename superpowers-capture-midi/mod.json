@@ -1,0 +1,256 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-capture-midi",
+    "name": "Transport: Capture MIDI (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Captures the last 30 seconds of MIDI played on hardware or computer keyboards into a note clip with Play-menu pin button, loop folding, overdub, and single-step Undo. Disable standalone capture-midi from shaboogen-dev/Mods if enabled."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.capture.CaptureHooks"
+  },
+  "targets": {
+    "Klf.beI": {
+      "kind": "method",
+      "owner": "sdu",
+      "name": "cfM",
+      "descriptor": "(ILcom/bitwig/extension/callback/ShortMidiDataReceivedCallback;III)V"
+    },
+    "aEx.beI": {
+      "kind": "method",
+      "owner": "aDt",
+      "name": "cfM",
+      "descriptor": "(IF)V"
+    },
+    "usb.beI": {
+      "kind": "method",
+      "owner": "FV2",
+      "name": "cfM",
+      "descriptor": "(IIF)V"
+    },
+    "aEx.Gef": {
+      "kind": "method",
+      "owner": "aDt",
+      "name": "MRY",
+      "descriptor": "(IF)V"
+    },
+    "usb.Gef": {
+      "kind": "method",
+      "owner": "FV2",
+      "name": "MRY",
+      "descriptor": "(IIF)V"
+    },
+    "P2Z.Anf": {
+      "kind": "method",
+      "owner": "gPa",
+      "name": "hUR",
+      "descriptor": "()V"
+    },
+    "ohx.beI": {
+      "kind": "method",
+      "owner": "CjY",
+      "name": "cfM",
+      "descriptor": "(LHDm;)V"
+    },
+    "aDi.beI": {
+      "kind": "method",
+      "owner": "aCf",
+      "name": "cfM",
+      "descriptor": "(LaBF;Lcom/bitwig/ramona/core/lBQ;)Ldve;"
+    },
+    "dXL.beI": {
+      "kind": "method",
+      "owner": "dWb",
+      "name": "cfM",
+      "descriptor": "(I[Ldve;)LdWb;"
+    },
+    "aDi.beI-2": {
+      "kind": "method",
+      "owner": "aCf",
+      "name": "cfM",
+      "descriptor": "(LaBF;LdKW;)V"
+    },
+    "P2Z": {
+      "kind": "class",
+      "class": "gPa"
+    },
+    "ohx": {
+      "kind": "class",
+      "class": "CjY"
+    },
+    "com.bitwig.ramona.core.jyE.beI-capture-undo": {
+      "kind": "method",
+      "owner": "com/bitwig/ramona/core/AVL",
+      "name": "cfM",
+      "descriptor": "(Ljava/lang/String;[Lcom/bitwig/ramona/core/IOJ;)Z"
+    }
+  },
+  "hooks": [
+    {
+      "id": "capture-midi-controller-receive",
+      "target": "Klf.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "controllerMidi",
+        "descriptor": "(Lsdu;IIII)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg3",
+          "arg4",
+          "arg5"
+        ]
+      }
+    },
+    {
+      "id": "capture-midi-keyboard-note-on",
+      "target": "aEx.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "usb.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keyboardNoteOn",
+        "descriptor": "(LFV2;IIF)V",
+        "args": []
+      }
+    },
+    {
+      "id": "capture-midi-keyboard-note-off",
+      "target": "aEx.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "usb.Gef",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keyboardNoteOff",
+        "descriptor": "(LFV2;IIF)V",
+        "args": []
+      }
+    },
+    {
+      "id": "capture-raw-provider-context",
+      "target": "P2Z.Anf",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "rawProvider",
+        "descriptor": "(LgPa;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "capture-raw-provider-dispatch",
+      "target": "P2Z.Anf",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "ohx.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "rawPacket",
+        "descriptor": "(LCjY;LHDm;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "capture-raw-provider-context-end",
+      "target": "P2Z.Anf",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "rawProviderEnd",
+        "descriptor": "()V",
+        "args": []
+      }
+    },
+    {
+      "id": "capture-toolbar-context",
+      "target": "aDi.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "toolbarContext",
+        "descriptor": "(LaBF;)V",
+        "args": [
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "capture-toolbar-button",
+      "target": "aDi.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKESTATIC",
+        "target": "dXL.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "toolbarRow",
+        "descriptor": "(I[Ldve;)LdWb;",
+        "args": []
+      }
+    },
+    {
+      "id": "capture-play-menu-section",
+      "target": "aDi.beI-2",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "playMenu",
+        "descriptor": "(LaBF;LdKW;)V",
+        "args": [
+          "arg0",
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "P2Z",
+    "com.bitwig.ramona.core.jyE.beI-capture-undo",
+    "ohx"
+  ],
+  "registrations": [
+    {
+      "id": "actions",
+      "consumer": "action-menu-composition-framework",
+      "descriptor": "actions.properties",
+      "jar": "helper.jar"
+    },
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "capture_midi": {
+      "kind": "file",
+      "path": "icons/capture_midi.svg",
+      "media_type": "image/svg+xml"
+    }
+  },
+  "requires": [
+    {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.8.0-dev.1"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ]
+}

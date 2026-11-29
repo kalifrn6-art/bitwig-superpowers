@@ -1,0 +1,192 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-browser-sort",
+    "name": "Browser: Sort Memory & Folder Date View (Superpowers)",
+    "version": "6.0.2-dev.1",
+    "author": "kalifrn",
+    "description": "Remembers browser sort order per context and adds folder date sorting."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.3",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.patchbay.browsersort.SortHooks"
+  },
+  "targets": {
+    "Iv.E3I": {
+      "kind": "method",
+      "owner": "Iv",
+      "name": "E3I",
+      "descriptor": "(LDT;Lqg;)V"
+    },
+    "Iv.vhT": {
+      "kind": "method",
+      "owner": "Iv",
+      "name": "vhT",
+      "descriptor": "(Lqi;)V"
+    },
+    "Iv.vhT-2": {
+      "kind": "method",
+      "owner": "Iv",
+      "name": "vhT",
+      "descriptor": "(LIv;)V"
+    },
+    "Iv.E3I-2": {
+      "kind": "method",
+      "owner": "Iv",
+      "name": "E3I",
+      "descriptor": "(Lqi;)V"
+    },
+    "II.HEY": {
+      "kind": "method",
+      "owner": "II",
+      "name": "HEY",
+      "descriptor": "(Lcom/bitwig/ramona/core/J3L;ILcom/bitwig/ramona/core/sF;)V"
+    },
+    "II.vhT": {
+      "kind": "method",
+      "owner": "II",
+      "name": "vhT",
+      "descriptor": "(LIv;ILcom/bitwig/ramona/core/sF;)V"
+    },
+    "cEr.E3I": {
+      "kind": "method",
+      "owner": "cEr",
+      "name": "E3I",
+      "descriptor": "(Ltj;Z)V"
+    },
+    "enj.aAX": {
+      "kind": "method",
+      "owner": "enj",
+      "name": "aAX",
+      "descriptor": "(Ljava/lang/Object;)V"
+    },
+    "IH.IBB": {
+      "kind": "field",
+      "owner": "IH",
+      "name": "IBB",
+      "descriptor": "Lqi;"
+    },
+    "Iv.BXY": {
+      "kind": "field",
+      "owner": "Iv",
+      "name": "BXY",
+      "descriptor": "LCl;"
+    },
+    "Iv.PfC": {
+      "kind": "field",
+      "owner": "Iv",
+      "name": "PfC",
+      "descriptor": "LCl;"
+    },
+    "cFo.Dvd": {
+      "kind": "field",
+      "owner": "cFo",
+      "name": "Dvd",
+      "descriptor": "Lenj;"
+    },
+    "Cl.vhT": {
+      "kind": "method",
+      "owner": "Cl",
+      "name": "vhT",
+      "descriptor": "(Lqi;)LCl;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "browser-sort-context",
+      "target": "Iv.E3I",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "context",
+        "descriptor": "(LIv;Lqg;)V",
+        "args": [
+          "this",
+          "arg2"
+        ]
+      }
+    },
+    {
+      "id": "browser-sort-remember",
+      "target": "Iv.vhT",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "remember",
+        "descriptor": "(LIv;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "browser-sort-copy",
+      "target": "Iv.vhT-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Iv.E3I-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "copy",
+        "descriptor": "(LIv;Lqi;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "browser-sort-restore",
+      "target": "II.HEY",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "II.vhT",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "restore",
+        "descriptor": "(LII;LIv;ILcom/bitwig/ramona/core/sF;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "browser-folder-context",
+      "target": "cEr.E3I",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "column",
+        "descriptor": "(LcEr;Ltj;)V",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    },
+    {
+      "id": "browser-folder-provider",
+      "target": "cEr.E3I",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "enj.aAX",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "provider",
+        "descriptor": "(Lenj;Ljava/lang/Object;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "Cl.vhT",
+    "IH.IBB",
+    "II.vhT",
+    "Iv.BXY",
+    "Iv.PfC",
+    "cFo.Dvd"
+  ]
+}
