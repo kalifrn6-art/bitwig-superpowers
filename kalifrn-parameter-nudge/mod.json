@@ -1,0 +1,147 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "kalifrn-parameter-nudge",
+    "name": "Interface: Parameter Nudge (Superpowers)",
+    "version": "6.0.3-dev.1",
+    "author": "kalifrn",
+    "description": "Click a parameter to focus it. Use Up and Down to adjust the displayed unit, or hold Shift for half steps. Type a value to open the inline editor in the current unit. Works on supported native Bitwig parameter controls."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.bupp.patchbay.parameternudge.ParameterNudgeHooks"
+  },
+  "targets": {
+    "dqz.beI": {
+      "kind": "method",
+      "owner": "dpl",
+      "name": "cfM",
+      "descriptor": "(LeoZ;)V"
+    },
+    "dtt.jQ_": {
+      "kind": "method",
+      "owner": "drX",
+      "name": "jP_",
+      "descriptor": "()Ldve;"
+    },
+    "dqz.beI-2": {
+      "kind": "method",
+      "owner": "dpl",
+      "name": "cfM",
+      "descriptor": "(Leoy;)V"
+    },
+    "dqz.beI-3": {
+      "kind": "method",
+      "owner": "dpl",
+      "name": "cfM",
+      "descriptor": "(LeoT;)V"
+    },
+    "dwF.beI": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/graphics/SYo;Ldve;Lcom/bitwig/base/geom/tfK;)V"
+    },
+    "dwF.beI-2": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/graphics/SYo;D)V"
+    },
+    "dwF.c_": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "c_",
+      "descriptor": "(Lcom/bitwig/graphics/SYo;)V"
+    },
+    "dqz": {
+      "kind": "class",
+      "class": "dpl"
+    },
+    "dqz.Bqk": {
+      "kind": "field",
+      "owner": "dpl",
+      "name": "lYc",
+      "descriptor": "Ldnf;"
+    },
+    "dPr.zVC": {
+      "kind": "method",
+      "owner": "dNR",
+      "name": "gCt",
+      "descriptor": "()Ljava/util/concurrent/CompletionStage;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "mouse-press",
+      "target": "dqz.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dtt.jQ_",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "pressed",
+        "descriptor": "(LdrX;)Ldve;",
+        "args": []
+      }
+    },
+    {
+      "id": "key-press",
+      "target": "dqz.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dqz.beI-3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "keyPressed",
+        "descriptor": "(Ldpl;LeoT;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "paint-selection",
+      "target": "dwF.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dwF.beI-2",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "paintChild",
+        "descriptor": "(Ldve;Lcom/bitwig/graphics/SYo;D)V",
+        "args": []
+      }
+    },
+    {
+      "id": "paint-selection-disabled",
+      "target": "dwF.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dwF.c_",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "paintDisabledChild",
+        "descriptor": "(Ldve;Lcom/bitwig/graphics/SYo;)V",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "dPr.zVC",
+    "dqz",
+    "dqz.Bqk",
+    "dqz.beI-3"
+  ]
+}

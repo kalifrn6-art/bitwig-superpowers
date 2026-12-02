@@ -1,0 +1,141 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "kalifrn-arranger-fit",
+    "name": "Arranger: Fit Height and Width (Superpowers)",
+    "version": "6.0.3-dev.1",
+    "author": "kalifrn",
+    "description": "Press H to fit and center tracks, or W to fit selected clips, center a time selection, or fit the whole Arranger. Press again to restore the previous view."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.arrangerfit.ArrangerFitHooks"
+  },
+  "targets": {
+    "dtC.beI": {
+      "kind": "method",
+      "owner": "dsg",
+      "name": "cfM",
+      "descriptor": "(LeoT;Z)Ldve;"
+    },
+    "dSY.beI": {
+      "kind": "method",
+      "owner": "dRp",
+      "name": "cfM",
+      "descriptor": "(LeoT;Ljava/util/List;)Ljava/util/List;"
+    },
+    "dwF.e_": {
+      "kind": "method",
+      "owner": "dve",
+      "name": "e_",
+      "descriptor": "(Ljava/util/List;)Ldve;"
+    },
+    "dtC.beI-2": {
+      "kind": "method",
+      "owner": "dsg",
+      "name": "cfM",
+      "descriptor": "(LeoT;)Ldve;"
+    },
+    "aGq.gNZ": {
+      "kind": "field",
+      "owner": "aFq",
+      "name": "nVd",
+      "descriptor": "LbtO;"
+    },
+    "aZJ.iMb": {
+      "kind": "field",
+      "owner": "aYp",
+      "name": "fJR",
+      "descriptor": "LaFq;"
+    },
+    "btR.ymo": {
+      "kind": "field",
+      "owner": "bsB",
+      "name": "E3",
+      "descriptor": "LdXk;"
+    },
+    "buH.ZRB": {
+      "kind": "field",
+      "owner": "btu",
+      "name": "qoU",
+      "descriptor": "LdXk;"
+    },
+    "buH.unz": {
+      "kind": "field",
+      "owner": "btu",
+      "name": "UNj",
+      "descriptor": "Lcom/bitwig/flt/document/core/iface/kWY;"
+    },
+    "bvc.jTs": {
+      "kind": "field",
+      "owner": "btR",
+      "name": "ucQ",
+      "descriptor": "LdXk;"
+    },
+    "bvc.unz": {
+      "kind": "field",
+      "owner": "btR",
+      "name": "UNj",
+      "descriptor": "LiKU;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "arranger-fit-capture-native-h",
+      "target": "dtC.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dSY.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "captureNativeActions",
+        "descriptor": "(LdRp;LeoT;Ljava/util/List;)Ljava/util/List;",
+        "args": []
+      }
+    },
+    {
+      "id": "arranger-fit-dispatch-native-h",
+      "target": "dtC.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "dwF.e_",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "dispatchNativeActions",
+        "descriptor": "(Ldve;Ljava/util/List;)Ldve;",
+        "args": []
+      }
+    },
+    {
+      "id": "arranger-fit-key",
+      "target": "dtC.beI-2",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "afterNativeKey",
+        "descriptor": "(Ldve;Ldsg;LeoT;)Ldve;",
+        "args": [
+          "this",
+          "arg1"
+        ]
+      }
+    }
+  ],
+  "opens": [
+    "aGq.gNZ",
+    "aZJ.iMb",
+    "btR.ymo",
+    "buH.ZRB",
+    "buH.unz",
+    "bvc.jTs",
+    "bvc.unz"
+  ]
+}

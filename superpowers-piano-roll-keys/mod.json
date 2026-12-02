@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-piano-roll-keys",
     "name": "Piano Roll: Grid Split, Duplicate & Nudge Keys (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds Cmd/Ctrl+E split notes at grid, full-length duplicate, and grid-subdivision note nudge/resize shortcuts in the Piano Roll. Disable standalone split-notes-at-grid / sub-division-based-operations if enabled."
   },

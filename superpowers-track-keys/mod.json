@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-track-keys",
     "name": "Arranger: Track Fold & Expand Shortcuts (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds Left/Right shortcuts to fold/unfold group tracks and collapse/expand track heights (Shift+Left/Right for group height). Disable standalone track-collapse-keys if enabled."
   },

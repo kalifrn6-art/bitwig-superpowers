@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-group-summary",
     "name": "Arranger: Group Summary Opacity (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Renders lighter, cleaner expanded group summary clips without fading Bitwig's native borders, configurable in Settings > Superpowers."
   },

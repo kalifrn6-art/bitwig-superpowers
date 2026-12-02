@@ -3,9 +3,9 @@
   "mod": {
     "id": "superpowers-audio-tools",
     "name": "Audio Editor: Audio Tools \u2014 Stems, Audio to MIDI & Key (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
-    "description": "Adds Separate Stems, Audio to MIDI (with native clip warp/loop/reverse timing), and Detect Event Key to the audio clip context menu. Requires the optional Audio Tools Python runtime. Do not enable alongside individual audio-clip-* mods from shaboogen-dev/Mods."
+    "description": "Adds Separate Stems (Local Fast 4-stem / HQ 6-stem & optional Cloud Modal 6-stem), Audio to MIDI (Basic Pitch tonal + ADTOF 5-class drums + native clip timing), and Detect Event Key (Deezer S-KEY) with clean native dialogs. Includes local-runtime and cloud-runtime setup scripts. Do not enable alongside individual audio-clip-* mods from shaboogen-dev/Mods."
   },
   "built_against": {
     "bitwig_version": "6.1.4",

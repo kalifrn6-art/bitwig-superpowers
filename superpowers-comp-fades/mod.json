@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-comp-fades",
     "name": "Arranger: Comp Fades (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Automatically applies anti-click fades after audio comp baking, including exposed leading edges and short takes."
   },

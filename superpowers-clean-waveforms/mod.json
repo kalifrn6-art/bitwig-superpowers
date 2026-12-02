@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-clean-waveforms",
     "name": "Arranger: Clean Waveforms (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Draws filled, rounded waveforms with a zero-crossing line directly from Bitwig's native peaks with zero lag and no cursor trail. Do not enable together with other waveform mods."
   },

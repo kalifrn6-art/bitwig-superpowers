@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-selection-follows",
     "name": "Piano Roll: Selection Follows Notes (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Keeps time selection bounds aligned with moved or edited notes in the Detail Editor. Disable standalone drag-selection-follows-content if enabled."
   },

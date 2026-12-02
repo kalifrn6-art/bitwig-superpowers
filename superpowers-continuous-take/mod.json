@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-continuous-take",
     "name": "Arranger: Continuous Audio Takes (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Extends audio clips continuously across loop passes into take lanes while recording, with take-lane extent display."
   },

@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-export-fx",
     "name": "Project: Export Stems with Bus FX (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds an Export with Group, Return, and Master FX option to Bitwig's Export Audio dialog. Disable standalone stem-export-bus-fx if enabled."
   },

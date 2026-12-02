@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-ramp-velocity",
     "name": "Piano Roll: Velocity Ramp (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds Start and End velocity ramp controls beneath the Piano Roll Velocity lane. Disable standalone ramp-velocity if enabled."
   },

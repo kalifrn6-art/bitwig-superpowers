@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-browser-sort",
     "name": "Browser: Sort Memory & Folder Date View (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Remembers browser sort order per context and adds folder date sorting."
   },

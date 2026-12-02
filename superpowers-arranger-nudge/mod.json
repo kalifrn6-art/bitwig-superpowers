@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-arranger-nudge",
     "name": "Arranger: Nudge Overlap Recovery (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Preserves and restores overlapped audio and note clips uncovered when nudging clips on the Arranger timeline."
   },

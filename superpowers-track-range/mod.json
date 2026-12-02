@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-track-range",
     "name": "Arranger: Shift-Select Across Groups (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Allows Shift-clicking track headers to select visible track ranges smoothly across expanded group boundaries. Disable standalone shift-select-across-groups if enabled."
   },

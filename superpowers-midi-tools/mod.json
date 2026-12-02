@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-midi-tools",
     "name": "Piano Roll: MIDI Tools & Chord Readout (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds Ableton-style generative and transform MIDI Tools (Strum, Humanize, Arpeggiate, Glissando, Ornament, Rhythm, Recombine) and live Chord Name readout to the Note Inspector. Disable standalone midi-tools / show-chord-name if enabled."
   },

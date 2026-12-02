@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-midi-comp",
     "name": "Piano Roll: MIDI Comping (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds full take-lane comping for MIDI clips: loop-pass take recording, Comping mode, take cycling, note-edge region snap, and arrow keys to move or resize comp regions."
   },

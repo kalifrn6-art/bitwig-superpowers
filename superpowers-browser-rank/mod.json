@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-browser-rank",
     "name": "Browser: Smart Result Ranking (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds Rank, Type, and Date columns, sticky headings, and accepted-use smart ranking to Bitwig's browser."
   },

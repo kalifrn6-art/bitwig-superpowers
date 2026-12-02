@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-plugin-load-timeout",
     "name": "Interface: Plug-in Load Timeout Watchdog (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Detects stuck plug-in hosts and late audio-engine replies (90 s timeout watchdog) and logs engine stalls for troubleshooting."
   },

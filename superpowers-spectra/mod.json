@@ -1,0 +1,338 @@
+{
+  "manifest_version": 2,
+  "mod": {
+    "id": "superpowers-spectra",
+    "name": "Audio Editor: Spectra Stretch (Superpowers)",
+    "version": "6.0.3-dev.1",
+    "author": "kalifrn",
+    "description": "Adds Spectra (Signalsmith Stretch, MIT) to Bitwig's Spectral Stretch Modes with per-clip Profiles (Harmonic, Balanced, Transients, Ultra-Tight, Low CPU), Formant controls, Formant Expression lane, and real-time native BitwigAudioEngine processing (macOS universal & Windows x64; Linux native engine pending)."
+  },
+  "built_against": {
+    "bitwig_version": "6.1.4",
+    "platform": "macos",
+    "architecture": "universal"
+  },
+  "helper": {
+    "jar": "helper.jar",
+    "class": "com.kalifrn.superpowers.signalsmith.SignalsmithStretchHooks"
+  },
+  "targets": {
+    "ji.iMb": {
+      "kind": "method",
+      "owner": "jf",
+      "name": "fJR",
+      "descriptor": "()V"
+    },
+    "mjr.beI": {
+      "kind": "method",
+      "owner": "zgD",
+      "name": "cfM",
+      "descriptor": "(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;"
+    },
+    "aPl.beI": {
+      "kind": "method",
+      "owner": "aOe",
+      "name": "cfM",
+      "descriptor": "(LdKW;)V"
+    },
+    "aPl.beI-2": {
+      "kind": "method",
+      "owner": "aOe",
+      "name": "cfM",
+      "descriptor": "(LdKW;Ljava/lang/String;[LzNo;)V"
+    },
+    "aPl.dNa": {
+      "kind": "method",
+      "owner": "aOe",
+      "name": "gfw",
+      "descriptor": "()Ljava/util/List;"
+    },
+    "aPl.Gef": {
+      "kind": "method",
+      "owner": "aOe",
+      "name": "MRY",
+      "descriptor": "(LzNo;)Ljava/lang/String;"
+    },
+    "Lwz.iEE": {
+      "kind": "method",
+      "owner": "vA2",
+      "name": "wZs",
+      "descriptor": "()V"
+    },
+    "hlX.fi_": {
+      "kind": "method",
+      "owner": "DFU",
+      "name": "fh_",
+      "descriptor": "()Ljava/lang/Object;"
+    },
+    "Dpy.PJ3": {
+      "kind": "method",
+      "owner": "sPb",
+      "name": "iHb",
+      "descriptor": "(Z)V"
+    },
+    "aMo.Ml2": {
+      "kind": "method",
+      "owner": "aLn",
+      "name": "jFL",
+      "descriptor": "()Ldve;"
+    },
+    "aMo.beI": {
+      "kind": "method",
+      "owner": "aLn",
+      "name": "cfM",
+      "descriptor": "(LdWb;Ldve;)Ldve;"
+    },
+    "t2S.beI": {
+      "kind": "method",
+      "owner": "Jxf",
+      "name": "cfM",
+      "descriptor": "(Lcom/bitwig/ramona/core/oDc;LzNo;)V"
+    },
+    "poA.beI": {
+      "kind": "method",
+      "owner": "ocL",
+      "name": "cfM",
+      "descriptor": "(LzNo;)V"
+    },
+    "poA.UIe": {
+      "kind": "method",
+      "owner": "ocL",
+      "name": "Vr",
+      "descriptor": "()Z"
+    },
+    "poA.jTs": {
+      "kind": "method",
+      "owner": "ocL",
+      "name": "ucQ",
+      "descriptor": "()LzNo;"
+    },
+    "poA.beI-2": {
+      "kind": "method",
+      "owner": "ocL",
+      "name": "cfM",
+      "descriptor": "(Lucd;)Z"
+    },
+    "aMZ.beI": {
+      "kind": "method",
+      "owner": "aLZ",
+      "name": "cfM",
+      "descriptor": "(LdWb;Ldve;)Ldve;"
+    }
+  },
+  "hooks": [
+    {
+      "id": "signalsmith-engine-inject",
+      "target": "ji.iMb",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "owner": "java/lang/ProcessBuilder",
+        "name": "start",
+        "descriptor": "()Ljava/lang/Process;",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "injectEngine",
+        "descriptor": "(Ljava/lang/ProcessBuilder;)Ljava/lang/Process;",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-localize-lookup",
+      "target": "mjr.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "owner": "java/util/Map",
+        "name": "get",
+        "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "localizeLookup",
+        "descriptor": "(Ljava/util/Map;Ljava/lang/Object;)Ljava/lang/Object;",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-chooser-spectral",
+      "target": "aPl.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aPl.beI-2",
+        "occurrence": 2
+      },
+      "bridge": {
+        "method": "addSpectralOption",
+        "descriptor": "(LaOe;LdKW;Ljava/lang/String;[LzNo;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-chooser-allowed-list",
+      "target": "aPl.dNa",
+      "transform": "WRAP_OBJECT_RETURN",
+      "bridge": {
+        "method": "chooserAllowedList",
+        "descriptor": "(Ljava/util/List;)Ljava/util/List;",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-chooser-section-license",
+      "target": "aPl.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "owner": "java/util/Set",
+        "name": "contains",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "sectionLicenseCheck",
+        "descriptor": "(Ljava/util/Set;Ljava/lang/Object;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-chooser-label-license",
+      "target": "aPl.Gef",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEINTERFACE",
+        "owner": "java/util/Set",
+        "name": "contains",
+        "descriptor": "(Ljava/lang/Object;)Z",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "labelLicenseCheck",
+        "descriptor": "(Ljava/util/Set;Ljava/lang/Object;)Z",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-inspector-visibility",
+      "target": "Lwz.iEE",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "hlX.fi_",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "inspectorWarpMode",
+        "descriptor": "(LDFU;)Ljava/lang/Object;",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-inspector-hide-raw-resolution",
+      "target": "Lwz.iEE",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "Dpy.PJ3",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "inspectorResolutionVisibility",
+        "descriptor": "(LsPb;Z)V",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-inspector-profile-row",
+      "target": "aMo.Ml2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "aMo.beI",
+        "occurrence": 7
+      },
+      "bridge": {
+        "method": "addInspectorProfileRow",
+        "descriptor": "(LaLn;LdWb;Ldve;)Ldve;",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-preserve-formants-default",
+      "target": "t2S.beI",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "poA.beI",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "setterApplyWarpMode",
+        "descriptor": "(LocL;LzNo;)V",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-event-has-formants",
+      "target": "poA.UIe",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "poA.jTs",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "eventHasFormantsMode",
+        "descriptor": "(LocL;)LzNo;",
+        "args": []
+      }
+    },
+    {
+      "id": "signalsmith-event-formant-expression",
+      "target": "poA.beI-2",
+      "transform": "REPLACE_INVOKE",
+      "match": {
+        "opcode": "INVOKEVIRTUAL",
+        "target": "poA.jTs",
+        "occurrence": 1
+      },
+      "bridge": {
+        "method": "eventFormantExpressionMode",
+        "descriptor": "(LocL;)LzNo;",
+        "args": []
+      }
+    }
+  ],
+  "opens": [
+    "aMZ.beI",
+    "aPl.beI-2"
+  ],
+  "requires": [
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "preferences",
+      "consumer": "preferences-composition-framework",
+      "descriptor": "preferences.properties",
+      "jar": "helper.jar"
+    }
+  ],
+  "resources": {
+    "native.macos.dylib": {
+      "kind": "file",
+      "path": "resources/native/libsignalsmith-stretch-bitwig.dylib",
+      "media_type": "application/octet-stream"
+    },
+    "native.windows.dll": {
+      "kind": "file",
+      "path": "resources/native/signalsmith-stretch-bitwig-x64.dll",
+      "media_type": "application/octet-stream"
+    }
+  }
+}

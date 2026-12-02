@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-capture-midi",
     "name": "Transport: Capture MIDI (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Captures the last 30 seconds of MIDI played on hardware or computer keyboards into a note clip with Play-menu pin button, loop folding, overdub, and single-step Undo. Disable standalone capture-midi from shaboogen-dev/Mods if enabled."
   },

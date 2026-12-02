@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-group-color",
     "name": "Arranger: Assign Group Color (Superpowers)",
-    "version": "6.0.2-dev.1",
+    "version": "6.0.3-dev.1",
     "author": "kalifrn",
     "description": "Adds Assign Group Color to the track color menu to propagate a group's color to all child tracks and inherit it on new tracks."
   },
