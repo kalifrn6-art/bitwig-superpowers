@@ -3,7 +3,7 @@
 Native MIDI Tools and Audio Tools for Bitwig Studio.
 
 This repository is the public download page. The implementation and development
-history are private. Installers do not include Bitwig Studio, Bitwig vendor JARs,
+history are private. Releases do not include Bitwig Studio, Bitwig vendor JARs,
 license keys, or a Bitwig license. You must use your own valid Bitwig installation
 and license.
 
@@ -189,57 +189,47 @@ If Bitwig prompts you to sign in or deploy, check the active workspace with
 `-m modal app list` using the cloud runtime's Python. The list should include
 `superpowers-stems-v1` in the **deployed** state.
 
-### Previous releases
+### What the mods do (and what Audio Tools installs or connects to)
 
-**Beta 6.0.0 standalone installers (exactly Bitwig 6.1.7)** — the last installer-based release:
-[macOS DMG](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-beta-6.0.0/Bitwig-Superpowers-macOS-AppleSilicon-Beta-6.0.0.dmg) ·
-[Windows EXE](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-beta-6.0.0/Superpowers-Windows-x64-Beta-6.0.0.exe) ·
-[Linux GZ](https://github.com/kalifrn6-art/bitwig-superpowers/releases/download/superpowers-beta-6.0.0/Superpowers-Linux-x64-Beta-6.0.0.tar.gz) ·
-[Release notes](RELEASE-6.0.0.md). For Bitwig 6.1.5 keep [Beta 5.0.2](https://github.com/kalifrn6-art/bitwig-superpowers/releases/tag/superpowers-beta-5.0.2);
-for 6.1.3/6.1.4 keep [Beta 5](https://github.com/kalifrn6-art/bitwig-superpowers/releases/tag/superpowers-beta-5); for 6.1.1/6.1.2 keep Beta 4.3.
+Because the implementation source is private, here is a short overview of what
+the 25 Patchbay mods do at runtime and what stays local vs. online:
 
-**Fixed in 5.0.2**
-
-- **Projects that would not open** ("Unknown enum value with id 7 for enum quantize_grid_subdivision",
-  [#19](https://github.com/kalifrn6-art/bitwig-superpowers/issues/19)): projects saved with a 5T / 7T
-  grid failed to load. The cause was the Cmd+3 straight / triplet toggle, which is now **removed**;
-  the grid works exactly like stock Bitwig again. Your projects were never damaged.
-- **Shortcuts you can change:** Collapse / Expand Device and Collapse / Expand Track are now listed in
-  Settings > Shortcuts. Remap or remove their keys there; the defaults (`-`, `+` / `=`, Left, Right)
-  no longer override your choice.
-
-**New in Beta 5** (also in 5.0.2)
-
-- **Capture MIDI:** keeps the last 30 seconds you played; each capture uses up the buffer, so the next one never repeats notes.
-- **Freeze:** one progress window for the whole queue, no repeated missing-plug-in prompts, clips keep their shape with hatched tails, Unfreeze waits until plug-ins reload, 24-bit renders.
-- **Export with Group, Return and Master effects:** a new option in Export Audio.
-- **Ramp:** Start / End velocity under the Velocity lane of the piano roll.
-- **Piano roll:** selection follows moved notes, Cmd+E splits at the grid and keeps the pieces selected, Duplicate copies the full length. (Beta 5 also had Cmd+3 straight / triplet, removed in 5.0.2.)
-- **Detect Event Key:** right-click an audio clip; its key is added to the clip name.
-- **Device Keys:** `-` collapses the selected device, `+` / `=` expands it.
-- **Groups:** lighter group summaries, a compact height toggle, Left / Right fold and unfold tracks, visible Shift ranges.
-- **Linux** support (Bitwig 6.1.5).
-
-**Something not working? Use Send Report.** Every installer has it (Linux:
-`python3 superpowers_linux.py report`). It saves a zip with your logs on the
-Desktop, with your user name and folders removed, and opens a prefilled GitHub
-issue. Drag the zip in and submit. Nothing is sent automatically.
-
-The installers check your exact Bitwig version and stop on an unknown or modified
-Bitwig JAR instead of guessing. The Mac app is ad-hoc signed, not Developer ID
-signed or notarized; the Windows EXE is not code-signed.
+- **Arranger & Tracks:** Track Freeze (in-place freeze/unfreeze with 24-bit bounce),
+  Fit Height & Width (`H`/`W`), Arranger Nudge, Continuous Audio Takes, Comp Fades,
+  Group Color / Height / Summary Transparency, Track Collapse Keys, Track Range
+  Selection, and Selection Follows Content.
+- **MIDI & Piano Roll:** Capture MIDI (rolling 30-second buffer), MIDI Tools
+  (generative/transformative dialogs), MIDI Comp, Piano Roll Keys (`Cmd+E` split
+  and duplicate), and Ramp Velocity.
+- **Audio Editor:** **Spectra Stretch** (real-time Signalsmith Stretch MIT native
+  library for macOS universal and Windows x64, running completely offline) and
+  **Audio Tools** (Separate Stems, Audio to MIDI, Detect Event Key).
+- **Browser, Devices, Project & Interface:** Browser Folder Date Sort, Browser
+  Search Ranking, Device Collapse Keys, Plugin Load Timeout, Export with Group/Return/Master
+  FX, Parameter Nudge, and Clean Waveforms.
+- **No Bitwig file modifications & no telemetry:** all mods load exclusively
+  through Patchbay without touching `bitwig.jar` or any Bitwig application files.
+  Nothing is uploaded automatically, and **24 of the 25 mods make zero network
+  connections**.
+- **Audio Tools installs and network connections (opt-in only):**
+  - *Local NextGen runtime* (`install_local_runtime.py`, run manually by the user):
+    creates an isolated Python 3.11 virtual environment under
+    `%LocalAppData%\Superpowers\audio-runtime` (Windows),
+    `~/Library/Application Support/Bitwig Superpowers/audio-runtime` (macOS), or
+    `~/.local/share/bitwig-superpowers/audio-runtime` (Linux), and downloads pinned
+    open-source Python packages (PyPI) and MIT/Apache-2.0 model weights (Demucs
+    `htdemucs` / `htdemucs_6s`, Basic Pitch, ADTOF, Deezer S-KEY) over HTTPS from
+    PyPI, GitHub, and Hugging Face. Once installed, all local Audio Tools processing
+    runs 100% offline.
+  - *Optional Cloud Stems* (`cloud-runtime/install_runtime.py`, run manually by the
+    user): connects **only** to your own [Modal](https://modal.com) workspace when
+    you explicitly choose **Process on → Cloud (Modal)** in the Separate Stems
+    dialog, uploading the selected audio clip and downloading lossless FLAC stems.
 
 ## Before installing
 
-Save your projects and fully quit Bitwig Studio, its audio engine, and plug-in
-hosts. Keep the installer for access to its restore tools. The installer verifies
-the target and creates a verified backup
-before replacing anything.
-
-The optional Audio Tools setup downloads pinned Python packages and optional
-models over outbound HTTPS. If the Microsoft Visual C++ x64 runtime is missing,
-the Windows installer downloads Microsoft's signed installer and shows its normal
-license UI. No inbound firewall rule is required.
+Save and back up your projects before trying a new beta version. Quit Bitwig
+Studio before updating mods in Patchbay or Patchbay Launcher.
 
 ## Safety and support
 
@@ -249,8 +239,9 @@ helps me maintain and improve Superpowers. Support is always optional.
 
 Use beta software on backed-up projects. Nothing is uploaded automatically. To
 report a problem, open a GitHub issue with your operating system, exact Bitwig
-version, installer version, steps to reproduce, and sanitized logs. Never upload
-your Bitwig JAR, license data, private projects, credentials, or personal paths.
+version, Patchbay / mod version, steps to reproduce, and sanitized logs. Never
+upload your Bitwig JAR, license data, private projects, credentials, or personal
+paths.
 
 Bitwig Studio is a product of Bitwig GmbH. This project is independent and is not
 affiliated with or endorsed by Bitwig GmbH.
