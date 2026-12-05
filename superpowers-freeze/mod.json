@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-freeze",
     "name": "Arranger: Track Freeze (Superpowers)",
-    "version": "6.0.3-dev.2",
+    "version": "6.0.3-dev.3",
     "author": "kalifrn",
     "description": "Freezes and unfreezes tracks and groups in place with a single queue progress window, frozen clip visuals with hatched tails, and plug-in state restoration."
   },
@@ -101,11 +101,23 @@
       "name": "fFM",
       "descriptor": "()Lbmf;"
     },
+    "dou.beI": {
+      "kind": "method",
+      "owner": "dnf",
+      "name": "cfM",
+      "descriptor": "(Ljava/lang/String;D)Lcom/bitwig/graphics/BrJ;"
+    },
     "Fz.VNw": {
       "kind": "field",
       "owner": "lSj",
       "name": "dvk",
       "descriptor": "Z"
+    },
+    "dou.Anf": {
+      "kind": "field",
+      "owner": "dnf",
+      "name": "UNj",
+      "descriptor": "Ljava/util/Map;"
     },
     "Arq.beI": {
       "kind": "method",
@@ -118,6 +130,12 @@
       "owner": "aLA",
       "name": "cfM",
       "descriptor": "(LpBi;)V"
+    },
+    "dou.unz": {
+      "kind": "method",
+      "owner": "dnf",
+      "name": "UNj",
+      "descriptor": "(Ljava/lang/String;D)Ljava/lang/String;"
     },
     "kd.init": {
       "kind": "method",
@@ -350,6 +368,20 @@
       }
     },
     {
+      "id": "freeze-track-icon-svg",
+      "target": "dou.beI",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "frozenTrackIconSvg",
+        "descriptor": "(Ldnf;Ljava/lang/String;D)V",
+        "args": [
+          "this",
+          "arg1",
+          "arg2"
+        ]
+      }
+    },
+    {
       "id": "bupp-track-menu-entry",
       "target": "bupp.track-menu",
       "transform": "INSERT_AT_ENTRY",
@@ -368,8 +400,17 @@
     "Fz.VNw",
     "ZIS.beI",
     "brp.beI-2",
+    "dou.Anf",
+    "dou.unz",
     "kd.init"
   ],
+  "resources": {
+    "frozen_track": {
+      "kind": "file",
+      "path": "icons/frozen_track.svg",
+      "media_type": "image/svg+xml"
+    }
+  },
   "registrations": [
     {
       "id": "actions",
