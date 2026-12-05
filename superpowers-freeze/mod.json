@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-freeze",
     "name": "Arranger: Track Freeze (Superpowers)",
-    "version": "6.0.3-dev.1",
+    "version": "6.0.3-dev.2",
     "author": "kalifrn",
     "description": "Freezes and unfreezes tracks and groups in place with a single queue progress window, frozen clip visuals with hatched tails, and plug-in state restoration."
   },
@@ -88,6 +88,18 @@
       "owner": "com/bitwig/flt/widget/core/timeline/THB",
       "name": "MRY",
       "descriptor": "(Lcom/bitwig/graphics/SYo;DDLcom/bitwig/base/geom/tfK;)V"
+    },
+    "bju.xDy": {
+      "kind": "method",
+      "owner": "big",
+      "name": "uva",
+      "descriptor": "()Lbmf;"
+    },
+    "bju.rcd": {
+      "kind": "method",
+      "owner": "big",
+      "name": "fFM",
+      "descriptor": "()Lbmf;"
     },
     "Fz.VNw": {
       "kind": "field",
@@ -311,6 +323,30 @@
         "method": "frozenOverlay",
         "descriptor": "()V",
         "args": []
+      }
+    },
+    {
+      "id": "freeze-arranger-selection-xdy",
+      "target": "bju.xDy",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "trackSelectionXdy",
+        "descriptor": "(Lbig;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "freeze-arranger-selection-rcd",
+      "target": "bju.rcd",
+      "transform": "INSERT_AT_ENTRY",
+      "bridge": {
+        "method": "trackSelectionRcd",
+        "descriptor": "(Lbig;)V",
+        "args": [
+          "this"
+        ]
       }
     },
     {

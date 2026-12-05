@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-spectra",
     "name": "Audio Editor: Spectra Stretch (Superpowers)",
-    "version": "6.0.3-dev.1",
+    "version": "6.0.3-dev.2",
     "author": "kalifrn",
     "description": "Adds Spectra (Signalsmith Stretch, MIT) to Bitwig's Spectral Stretch Modes with per-clip Profiles (Harmonic, Balanced, Transients, Ultra-Tight, Low CPU), Formant controls, Formant Expression lane, and real-time native BitwigAudioEngine processing (macOS universal & Windows x64; Linux native engine pending)."
   },
