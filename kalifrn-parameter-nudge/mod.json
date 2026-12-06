@@ -3,9 +3,9 @@
   "mod": {
     "id": "kalifrn-parameter-nudge",
     "name": "Interface: Parameter Nudge (Superpowers)",
-    "version": "6.0.3-dev.1",
+    "version": "6.0.3-dev.4",
     "author": "kalifrn",
-    "description": "Click a parameter to focus it. Use Up and Down to adjust the displayed unit, or hold Shift for half steps. Type a value to open the inline editor in the current unit. Works on supported native Bitwig parameter controls."
+    "description": "Click a Bitwig or plug-in parameter (VST2/VST3/CLAP) to focus it. Use Up and Down to adjust in its displayed unit (including adaptive Hz/kHz bands and plug-in steps), or hold Shift for half steps. Type a value to open the inline editor in the current unit."
   },
   "built_against": {
     "bitwig_version": "6.1.4",

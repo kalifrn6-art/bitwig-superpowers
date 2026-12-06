@@ -57,7 +57,7 @@ Arranger Fit is a standalone mod under **Arranger** in Patchbay Launcher.
 
 ### Parameter Nudge
 
-Click any supported native Bitwig parameter to focus it (with theme-adaptive focus corners), then press **Up / Down** to step in its displayed units (**Shift** for half steps). Typing a number opens Bitwig's inline editor while preserving the current unit.
+Click any supported native Bitwig or plug-in parameter (VST2/VST3/CLAP) to focus it (with theme-adaptive focus corners), then press **Up / Down** to step in its displayed units (including adaptive Hz/kHz bands and discrete/continuous plug-in steps; **Shift** for half steps). Typing a number opens Bitwig's inline editor while preserving the current unit.
 
 Parameter Nudge is a standalone mod under **Interface** in Patchbay Launcher.
 
