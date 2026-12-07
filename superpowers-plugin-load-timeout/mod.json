@@ -3,9 +3,9 @@
   "mod": {
     "id": "superpowers-plugin-load-timeout",
     "name": "Interface: Plug-in Load Timeout Watchdog (Superpowers)",
-    "version": "6.0.3-dev.1",
+    "version": "6.0.3-dev.5",
     "author": "kalifrn",
-    "description": "Detects stuck plug-in hosts and late audio-engine replies (90 s timeout watchdog) and logs engine stalls for troubleshooting."
+    "description": "Detects stuck plug-in hosts and late audio-engine replies (90 s timeout watchdog) so Bitwig does not hang while loading plug-ins."
   },
   "built_against": {
     "bitwig_version": "6.1.4",

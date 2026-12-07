@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-freeze",
     "name": "Arranger: Track Freeze (Superpowers)",
-    "version": "6.0.3-dev.4",
+    "version": "6.0.3-dev.5",
     "author": "kalifrn",
     "description": "Freezes and unfreezes tracks and groups in place with a single queue progress window, frozen clip visuals with hatched tails, and plug-in state restoration."
   },
@@ -89,6 +89,18 @@
       "name": "MRY",
       "descriptor": "(Lcom/bitwig/graphics/SYo;DDLcom/bitwig/base/geom/tfK;)V"
     },
+    "com.bitwig.flt.app.y.wLf": {
+      "kind": "method",
+      "owner": "com/bitwig/flt/app/ewo",
+      "name": "hbP",
+      "descriptor": "()V"
+    },
+    "yzh.y3f": {
+      "kind": "method",
+      "owner": "ynF",
+      "name": "uWE",
+      "descriptor": "(Z)V"
+    },
     "bju.xDy": {
       "kind": "method",
       "owner": "big",
@@ -112,6 +124,24 @@
       "owner": "lSj",
       "name": "dvk",
       "descriptor": "Z"
+    },
+    "com.bitwig.flt.app.y.LYs": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/app/ewo",
+      "name": "MIO",
+      "descriptor": "Z"
+    },
+    "com.bitwig.flt.app.y.sCA": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/app/ewo",
+      "name": "Hnt",
+      "descriptor": "Ljava/io/File;"
+    },
+    "com.bitwig.flt.app.y.wGt": {
+      "kind": "field",
+      "owner": "com/bitwig/flt/app/ewo",
+      "name": "eLY",
+      "descriptor": "Ljava/io/File;"
     },
     "dou.Anf": {
       "kind": "field",
@@ -344,6 +374,30 @@
       }
     },
     {
+      "id": "freeze-save-collect",
+      "target": "com.bitwig.flt.app.y.wLf",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "collectFreezeOnSave",
+        "descriptor": "(Lcom/bitwig/flt/app/ewo;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
+      "id": "freeze-frozen-flag-repaint",
+      "target": "yzh.y3f",
+      "transform": "INSERT_BEFORE_FINAL_RETURN",
+      "bridge": {
+        "method": "frozenFlagChanged",
+        "descriptor": "(LynF;)V",
+        "args": [
+          "this"
+        ]
+      }
+    },
+    {
       "id": "freeze-arranger-selection-xdy",
       "target": "bju.xDy",
       "transform": "INSERT_AT_ENTRY",
@@ -400,6 +454,9 @@
     "Fz.VNw",
     "ZIS.beI",
     "brp.beI-2",
+    "com.bitwig.flt.app.y.LYs",
+    "com.bitwig.flt.app.y.sCA",
+    "com.bitwig.flt.app.y.wGt",
     "dou.Anf",
     "dou.unz",
     "kd.init"
