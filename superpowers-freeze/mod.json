@@ -3,7 +3,7 @@
   "mod": {
     "id": "superpowers-freeze",
     "name": "Arranger: Track Freeze (Superpowers)",
-    "version": "6.0.3-dev.5",
+    "version": "6.0.3-dev.6",
     "author": "kalifrn",
     "description": "Freezes and unfreezes tracks and groups in place with a single queue progress window, frozen clip visuals with hatched tails, and plug-in state restoration."
   },
